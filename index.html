@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="لعبة تحدي العقول · مسابقات وألغاز عربية تعمل بدون إنترنت">
+<title>تحدي العقول · مسابقات وألغاز</title>
+<style>
+/* =========================================================
+   تحدى العقول — style.css
+   تصميم عربي RTL كامل، يعمل على الموبايل والتابلت والكمبيوتر
+   لا خطوط ولا صور من الإنترنت — خطوط النظام فقط
+   ========================================================= */
+
+:root{
+  --bg:#080c18;
+  --bg-2:#0d1326;
+  --card:#141c33;
+  --card-2:#1a2340;
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.16);
+  --txt:#eef2ff;
+  --muted:#98a3c7;
+  --primary:#7c5cff;
+  --primary-2:#a78bfa;
+  --cyan:#22d3ee;
+  --gold:#ffd166;
+  --gold-2:#ff9f43;
+  --ok:#34d399;
+  --bad:#fb7185;
+  --radius:20px;
+  --radius-sm:14px;
+  --shadow:0 18px 40px rgba(0,0,0,.45);
+  --font:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  background:
+    radial-gradient(1100px 600px at 100% -10%,rgba(124,92,255,.22),transparent 60%),
+    radial-gradient(900px 500px at 0% 100%,rgba(34,211,238,.14),transparent 55%),
+    var(--bg);
+  color:var(--txt);
+  min-height:100dvh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:26px 26px;opacity:.5;
+}
+
+.app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 14px 26px;min-height:100dvh}
+
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ico-lg{width:34px;height:34px}
+.ico-xl{width:52px;height:52px;stroke-width:1.5}
+#ic-star use,.stars .ico{fill:currentColor;stroke:none}
+
+/* ---------- الشاشات ---------- */
+.screen{display:none;animation:fadeUp .32s ease both}
+.screen.is-active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.no-anim .screen,.no-anim *{animation:none!important;transition:none!important}
+
+/* ---------- الرئيسية ---------- */
+.home{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:min(6vh,42px);text-align:center}
+.logo{display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo-mark{width:132px;height:132px;filter:drop-shadow(0 10px 30px rgba(124,92,255,.35))}
+.logo-title{
+  margin:6px 0 0;font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.5px;
+  background:linear-gradient(100deg,#fff 10%,var(--gold) 55%,var(--primary-2) 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.logo-sub{margin:0;color:var(--muted);font-size:14px}
+
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:4px}
+.home-stat{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 6px}
+.home-stat b{display:block;font-size:19px;color:var(--gold)}
+.home-stat span{font-size:11px;color:var(--muted)}
+
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.offline-note{font-size:11.5px;color:var(--muted);margin:2px 0 0;opacity:.85}
+
+/* ---------- أزرار ---------- */
+.btn{
+  font-family:inherit;font-size:15px;font-weight:700;color:var(--txt);
+  border:1px solid var(--line-2);background:var(--card);
+  border-radius:14px;padding:12px 16px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s ease,background .18s ease,border-color .18s ease,box-shadow .18s;
+  min-height:46px;
+}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),#5b3df0);
+  border-color:transparent;box-shadow:0 10px 26px rgba(124,92,255,.38);
+}
+.btn-primary:hover{box-shadow:0 14px 32px rgba(124,92,255,.5)}
+.btn-lg{width:100%;font-size:17px;padding:16px;border-radius:16px}
+.btn-ghost{background:var(--card);font-size:13.5px;padding:11px 8px;flex-direction:column;gap:6px;min-height:64px}
+.btn-link{background:none;border:none;color:var(--muted);text-decoration:underline;text-underline-offset:4px;font-size:13px;min-height:auto;padding:8px}
+.text-btn{background:none;border:none;color:var(--primary-2);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:8px}
+.icon-btn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+  color:var(--txt);display:grid;place-items:center;cursor:pointer;transition:background .18s
+}
+.icon-btn:hover{background:var(--card-2)}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.topbar-title{font-size:17px;margin:0;flex:1;text-align:center}
+.topbar-spacer{width:40px}
+.lead{color:var(--muted);font-size:13px;margin:0 0 14px;text-align:center}
+.section-title{font-size:15px;margin:22px 0 10px;color:var(--txt);display:flex;align-items:center;gap:8px}
+.section-title::before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(var(--gold),var(--primary))}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* ---------- شبكات ---------- */
+.grid{display:grid;gap:10px}
+.grid-age{grid-template-columns:repeat(2,1fr)}
+.grid-cats{grid-template-columns:repeat(2,1fr)}
+
+.pick{
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:14px 12px;cursor:pointer;text-align:right;color:var(--txt);font-family:inherit;
+  display:flex;flex-direction:column;gap:6px;transition:transform .14s,border-color .18s,box-shadow .18s;
+  position:relative;overflow:hidden;
+}
+.pick:active{transform:scale(.98)}
+.pick.is-on{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 10px 24px rgba(124,92,255,.28)}
+.pick.is-on::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,255,.22),transparent 60%);pointer-events:none
+}
+.pick-top{display:flex;align-items:center;gap:8px}
+.pick-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(124,92,255,.16);color:var(--primary-2)}
+.pick.is-on .pick-ico{background:rgba(255,209,102,.16);color:var(--gold)}
+.pick-name{font-size:14px;font-weight:700;line-height:1.35}
+.pick-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+.pick-check{
+  position:absolute;top:10px;left:10px;width:20px;height:20px;border-radius:6px;
+  border:1.5px solid var(--line-2);display:grid;place-items:center;color:transparent;font-size:12px
+}
+.pick.is-on .pick-check{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.sticky-actions{
+  position:sticky;bottom:10px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(10,15,30,.86);backdrop-filter:blur(10px);border:1px solid var(--line);
+  border-radius:16px;padding:10px 12px;z-index:5
+}
+.sticky-actions .muted{font-size:12px}
+
+/* ---------- الوضع ---------- */
+.mode-cards{display:grid;gap:12px}
+.mode-card{
+  text-align:right;font-family:inherit;color:var(--txt);cursor:pointer;
+  background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px;
+  transition:transform .14s,border-color .2s,box-shadow .2s;
+}
+.mode-card:hover{border-color:var(--primary);box-shadow:0 12px 30px rgba(124,92,255,.22)}
+.mode-card:active{transform:scale(.985)}
+.mode-card .ico{color:var(--gold)}
+.mode-card strong{font-size:17px}
+.mode-card span{font-size:13px;color:var(--muted)}
+.mode-card em{font-size:11.5px;color:var(--primary-2);font-style:normal}
+
+/* ---------- المراحل ---------- */
+.stages-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{
+  font-size:11.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;display:inline-flex;align-items:center;gap:5px
+}
+.stages-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.stage{
+  position:relative;aspect-ratio:1;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,var(--card-2),var(--card));color:var(--txt);
+  font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  transition:transform .12s,border-color .18s,box-shadow .18s;
+}
+.stage:active{transform:scale(.95)}
+.stage--locked{color:var(--muted);background:rgba(255,255,255,.03);cursor:not-allowed}
+.stage--locked .ico{width:14px;height:14px;opacity:.65}
+.stage--open{border-color:rgba(124,92,255,.65);box-shadow:0 0 0 1px rgba(124,92,255,.35),0 8px 20px rgba(124,92,255,.18)}
+.stage--done{border-color:rgba(52,211,153,.4);background:linear-gradient(180deg,rgba(52,211,153,.14),var(--card))}
+.stage-stars{display:flex;gap:1px;margin-top:1px}
+.stage-stars .ico{width:9px;height:9px;color:rgba(255,255,255,.22)}
+.stage-stars .ico.on{color:var(--gold)}
+.stage--current::before{
+  content:"";position:absolute;inset:-3px;border-radius:17px;border:2px solid var(--gold);
+  animation:pulseRing 1.8s ease-in-out infinite
+}
+@keyframes pulseRing{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.9;transform:scale(1.02)}}
+
+/* ---------- اللعب ---------- */
+.hud{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.hud-row{display:flex;align-items:center;gap:8px}
+.hud-row--2{justify-content:space-between}
+.lives{display:flex;gap:3px;margin-inline-start:auto}
+.lives .ico{width:17px;height:17px;color:var(--bad);transition:transform .2s,opacity .2s}
+.lives .ico.lost{color:rgba(255,255,255,.16)}
+.lives .ico.just-lost{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--cyan));transition:width .35s ease}
+.pts{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--gold)}
+.pts .ico{width:15px;height:15px;color:var(--gold)}
+
+.qcard{
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 16px;box-shadow:var(--shadow);min-height:290px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.qcard-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:3px 9px;border-radius:99px;background:rgba(124,92,255,.16);color:var(--primary-2)}
+.tag-diff{background:rgba(255,209,102,.14);color:var(--gold)}
+.qtext{font-size:19px;line-height:1.65;margin:0;font-weight:700;letter-spacing:-.2px}
+.options{display:grid;gap:9px;margin-top:4px}
+.opt{
+  position:relative;font-family:inherit;font-size:14.5px;line-height:1.5;text-align:right;color:var(--txt);
+  background:rgba(255,255,255,.045);border:1.5px solid var(--line);border-radius:13px;
+  padding:13px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;
+  transition:transform .12s,background .18s,border-color .18s,opacity .25s;
+}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.09);border-color:var(--line-2)}
+.opt:active:not(:disabled){transform:scale(.985)}
+.opt:disabled{cursor:default}
+.opt-letter{
+  width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.08);
+  display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted);flex:0 0 auto
+}
+.opt.is-right{background:rgba(52,211,153,.16);border-color:var(--ok);animation:correctPulse .5s ease}
+.opt.is-right .opt-letter{background:var(--ok);color:#04261a}
+.opt.is-wrong{background:rgba(251,113,133,.15);border-color:var(--bad);animation:shake .4s ease}
+.opt.is-wrong .opt-letter{background:var(--bad);color:#2b0a11}
+.opt.is-gone{opacity:.22;pointer-events:none;text-decoration:line-through}
+@keyframes correctPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}100%{box-shadow:0 0 0 14px rgba(52,211,153,0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* شاشة النتيجة */
+.feedback{position:fixed;inset:auto 0 0 0;z-index:20;display:flex;justify-content:center;padding:12px;animation:slideUp .28s ease both}
+.feedback[hidden]{display:none}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.feedback-inner{
+  width:100%;max-width:560px;background:linear-gradient(180deg,#1b2444,#131b33);
+  border:1px solid var(--line-2);border-radius:18px 18px 0 0;padding:16px;
+  box-shadow:0 -14px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:8px
+}
+.fb-title{margin:0;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.fb-title.ok{color:var(--ok)}
+.fb-title.bad{color:var(--bad)}
+.fb-exp{margin:0;font-size:13px;color:var(--muted);line-height:1.7}
+
+.helpers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.help-btn{
+  font-family:inherit;color:var(--txt);background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:11px;transition:transform .12s,border-color .18s,opacity .2s;min-height:66px;justify-content:center
+}
+.help-btn .ico{width:18px;height:18px;color:var(--gold)}
+.help-btn b{font-size:10px;color:var(--muted);font-weight:700}
+.help-btn:active{transform:scale(.96)}
+.help-btn:disabled{opacity:.38;cursor:not-allowed}
+.help-btn.used{opacity:.4}
+
+/* ---------- النتيجة ---------- */
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-top:min(8vh,50px)}
+.result-badge{
+  width:96px;height:96px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,rgba(124,92,255,.5),rgba(124,92,255,.12));
+  border:1px solid rgba(124,92,255,.4);color:var(--gold);animation:badgeIn .5s ease both
+}
+.result-badge--bad{background:radial-gradient(circle at 30% 25%,rgba(251,113,133,.42),rgba(251,113,133,.1));border-color:rgba(251,113,133,.45);color:var(--bad)}
+.result-badge--gold{background:radial-gradient(circle at 30% 25%,rgba(255,209,102,.45),rgba(255,143,90,.12));border-color:rgba(255,209,102,.5);color:var(--gold)}
+@keyframes badgeIn{from{transform:scale(.5) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+.result-title{font-size:24px;margin:0}
+.result-sub{color:var(--muted);font-size:13.5px;margin:0;max-width:340px}
+.stars{display:flex;gap:6px}
+.stars .ico{width:30px;height:30px;color:rgba(255,255,255,.18)}
+.stars .ico.on{color:var(--gold);filter:drop-shadow(0 4px 12px rgba(255,209,102,.5));animation:starIn .4s ease both}
+.stars .ico.on:nth-child(2){animation-delay:.1s}
+.stars .ico.on:nth-child(3){animation-delay:.2s}
+@keyframes starIn{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin:6px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 6px}
+.stat b{display:block;font-size:20px;color:var(--gold)}
+.stat span{font-size:11px;color:var(--muted)}
+.result-actions{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+
+/* ---------- الإحصائيات ---------- */
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.stat-card{background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid var(--line);border-radius:var(--radius-sm);padding:13px}
+.stat-card b{display:block;font-size:21px;color:var(--gold)}
+.stat-card span{font-size:11.5px;color:var(--muted)}
+.cat-stats{display:grid;gap:8px}
+.cat-row{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.cat-row-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.cat-row-top span{color:var(--muted)}
+.mini-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--cyan));border-radius:99px}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;display:flex;gap:9px;align-items:center}
+.badge .ico{width:26px;height:26px;color:rgba(255,255,255,.2)}
+.badge.on{border-color:rgba(255,209,102,.45);background:linear-gradient(180deg,rgba(255,209,102,.1),var(--card))}
+.badge.on .ico{color:var(--gold)}
+.badge-txt b{display:block;font-size:12.5px}
+.badge-txt span{font-size:10.5px;color:var(--muted)}
+
+/* ---------- الإعدادات ---------- */
+.settings-list{display:grid;gap:8px}
+.setting{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px
+}
+.setting--btn{width:100%;font-family:inherit;color:var(--txt);cursor:pointer;text-align:right}
+.setting--btn:hover{border-color:var(--line-2)}
+.switch{
+  appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);
+  position:relative;cursor:pointer;transition:background .2s;flex:0 0 auto;border:none
+}
+.switch::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.switch:checked{background:var(--primary)}
+.switch:checked::after{transform:translateX(-20px)}
+
+/* ---------- التوست والمودال ---------- */
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:40;
+  background:rgba(20,28,51,.96);border:1px solid var(--line-2);color:var(--txt);
+  padding:11px 16px;border-radius:12px;font-size:12.5px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(4,7,15,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px}
+.modal[hidden]{display:none}
+.modal-card{background:linear-gradient(180deg,#1b2444,#131b33);border:1px solid var(--line-2);border-radius:18px;padding:20px;max-width:360px;width:100%}
+.modal-card h3{margin:0 0 8px;font-size:17px}
+.modal-card p{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.7}
+.modal-actions{display:flex;gap:8px}
+.modal-actions .btn{flex:1}
+
+/* ---------- الاستجابة للشاشات ---------- */
+@media (min-width:620px){
+  .app{max-width:760px;padding:20px 20px 40px}
+  .grid-cats{grid-template-columns:repeat(3,1fr)}
+  .grid-age{grid-template-columns:repeat(3,1fr)}
+  .stages-grid{grid-template-columns:repeat(10,1fr)}
+  .stats-grid{grid-template-columns:repeat(4,1fr)}
+  .badges{grid-template-columns:repeat(3,1fr)}
+  .qtext{font-size:21px}
+  .options{grid-template-columns:repeat(2,1fr)}
+  .qcard{min-height:320px}
+}
+@media (min-width:1000px){
+  .app{max-width:920px}
+  .grid-cats{grid-template-columns:repeat(5,1fr)}
+  .stages-grid{grid-template-columns:repeat(10,1fr)}
+  .result-actions{flex-direction:row;justify-content:center}
+  .result-actions .btn{min-width:180px}
+}
+@media (max-width:619px){
+  #screen-play.is-active{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100dvh - 40px)}
+  #screen-play .qcard{margin:auto 0}
+  #screen-play .helpers{padding-bottom:4px}
+}
+@media (max-width:360px){
+  .qtext{font-size:17px}
+  .opt{font-size:13.5px;padding:11px 12px}
+  .stages-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== أيقونات SVG محلية (بدون أي صور خارجية) ===== -->
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-gen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7h15M4.5 17h15"/></symbol>
+  <symbol id="ic-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3l3.5 5.5-2 6.5h-3l-2-6.5zM12 3v0M15.5 8.5l5 2M8.5 8.5l-5 2M10.5 15l-3 5M13.5 15l3 5"/></symbol>
+  <symbol id="ic-pol" viewBox="0 0 24 24"><path d="M12 3l8 5H4zM6 11v7M10 11v7M14 11v7M18 11v7M4 21h16"/></symbol>
+  <symbol id="ic-art" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M10 9h4M10 12h4M10 15h4"/></symbol>
+  <symbol id="ic-rel" viewBox="0 0 24 24"><path d="M15.5 3a7.5 7.5 0 100 15 8.5 8.5 0 010-15z"/><path d="M17 9l1 2.2 2.3.3-1.7 1.6.4 2.3-2-1.2-2 1.2.4-2.3-1.7-1.6 2.3-.3z"/></symbol>
+  <symbol id="ic-sci" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="ic-hist" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="ic-logic" viewBox="0 0 24 24"><path d="M4 9h4V5a2 2 0 012-2h0a2 2 0 012 2v4h4a2 2 0 012 2v0a2 2 0 01-2 2h-4v4a2 2 0 01-2 2h0a2 2 0 01-2-2v-4H6a2 2 0 01-2-2h0a2 2 0 012-2z"/></symbol>
+  <symbol id="ic-iq" viewBox="0 0 24 24"><path d="M9 3a4 4 0 00-4 4v2a3 3 0 000 6v2a4 4 0 004 4M15 3a4 4 0 014 4v2a3 3 0 010 6v2a4 4 0 01-4 4M12 3v18"/></symbol>
+  <symbol id="ic-mixed" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.2A4.1 4.1 0 0112 8a4.1 4.1 0 017 2.8C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="ic-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a2 2 0 010 4h-4M9.5 13.5h5"/></symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v2a3 3 0 003 3M17 6h3v2a3 3 0 01-3 3M12 14v4M8 21h8M9 18h6"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 21h18"/><rect x="4" y="11" width="4" height="8" rx="1"/><rect x="10" y="4" width="4" height="15" rx="1"/><rect x="16" y="8" width="4" height="11" rx="1"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3 11.2V16h6v-1.8A6 6 0 0012 3z"/></symbol>
+  <symbol id="ic-cut" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="6" cy="6" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></symbol>
+  <symbol id="ic-skip" viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM18 5v14"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-6 1-7.5z"/></symbol>
+</svg>
+
+<div id="app" class="app">
+
+  <!-- ================= الرئيسية ================= -->
+  <section class="screen is-active" id="screen-home">
+    <div class="home">
+      <div class="logo">
+        <svg viewBox="0 0 120 120" class="logo-mark" aria-hidden="true">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8f5a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="54" fill="url(#lg1)" opacity=".18"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="url(#lg1)" stroke-width="2" opacity=".7"/>
+          <path d="M46 44a12 12 0 00-12 12v3a9 9 0 000 18v3a12 12 0 0012 12M74 44a12 12 0 0112 12v3a9 9 0 010 18v3a12 12 0 01-12 12M60 42v36" fill="none" stroke="url(#lg2)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M60 30l3.4 7.2 7.8 1.1-5.6 5.5 1.3 7.7L60 47.8l-6.9 3.7 1.3-7.7-5.6-5.5 7.8-1.1z" fill="url(#lg2)"/>
+        </svg>
+        <h1 class="logo-title">تحدي العقول</h1>
+        <p class="logo-sub">مسابقات وألغاز ذكاء · 50 مرحلة</p>
+      </div>
+
+      <div class="home-stats" id="home-stats"></div>
+
+      <button class="btn btn-primary btn-lg" id="btn-start">ابدأ الرحلة</button>
+      <div class="home-grid">
+        <button class="btn btn-ghost" data-go="stages"><svg class="ico"><use href="#ic-mixed"/></svg> المراحل</button>
+        <button class="btn btn-ghost" data-go="stats"><svg class="ico"><use href="#ic-chart"/></svg> الإحصائيات</button>
+        <button class="btn btn-ghost" data-go="settings"><svg class="ico"><use href="#ic-gear"/></svg> الإعدادات</button>
+      </div>
+      <p class="offline-note">تعمل اللعبة بالكامل بدون إنترنت، وتُحفظ نتائجك على جهازك.</p>
+    </div>
+  </section>
+
+  <!-- ================= اختيار العمر ================= -->
+  <section class="screen" id="screen-age">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">اختر عمرك</h2>
+      <span class="topbar-spacer"></span>
+    </header>
+    <p class="lead">الأسئلة تُختار وتُصاغ بما يناسب فئتك العمرية.</p>
+    <div class="grid grid-age" id="age-list"></div>
+  </section>
+
+  <!-- ================= اختيار الأقسام ================= -->
+  <section class="screen" id="screen-cats">
+    <header class="topbar">
+      <button class="icon-btn" data-back="age" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">اختر الأقسام</h2>
+      <button class="text-btn" id="btn-all-cats">تحديد الكل</button>
+    </header>
+    <p class="lead">يمكنك اختيار قسم واحد أو أكثر.</p>
+    <div class="grid grid-cats" id="cat-list"></div>
+    <div class="sticky-actions">
+      <span class="muted" id="cats-count">لم تختر شيئًا</span>
+      <button class="btn btn-primary" id="btn-cats-next" disabled>التالي</button>
+    </div>
+  </section>
+
+  <!-- ================= اختيار الوضع ================= -->
+  <section class="screen" id="screen-mode">
+    <header class="topbar">
+      <button class="icon-btn" data-back="cats" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">اختر الوضع</h2>
+      <span class="topbar-spacer"></span>
+    </header>
+    <div class="mode-cards">
+      <button class="mode-card" data-mode="normal">
+        <svg class="ico ico-lg"><use href="#ic-check"/></svg>
+        <strong>وضع عادي</strong>
+        <span>الأسئلة من الأقسام التي اخترتها فقط</span>
+        <em id="mode-normal-desc">···</em>
+      </button>
+      <button class="mode-card" data-mode="mixed">
+        <svg class="ico ico-lg"><use href="#ic-mixed"/></svg>
+        <strong>الوضع المتنوع</strong>
+        <span>يجمع كل الأقسام العشرة معًا</span>
+        <em>معلومات عامة + رياضة + سياسة + فن + دين + علوم + تاريخ + ألغاز + ذكاء</em>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= المراحل ================= -->
+  <section class="screen" id="screen-stages">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">المراحل</h2>
+      <span class="topbar-spacer"></span>
+    </header>
+    <div class="stages-head" id="stages-head"></div>
+    <div class="stages-grid" id="stages-grid"></div>
+  </section>
+
+  <!-- ================= اللعب ================= -->
+  <section class="screen" id="screen-play">
+    <header class="hud">
+      <div class="hud-row">
+        <span class="chip" id="hud-stage">المرحلة 1 / 50</span>
+        <span class="chip" id="hud-q">سؤال 1 / 15</span>
+        <span class="lives" id="hud-lives" aria-label="المحاولات المتبقية"></span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="hud-bar"></div></div>
+      <div class="hud-row hud-row--2">
+        <span class="pts"><svg class="ico"><use href="#ic-coin"/></svg><b id="hud-points">0</b></span>
+        <button class="text-btn" id="btn-exit">إنهاء الجولة</button>
+      </div>
+    </header>
+
+    <div class="qcard" id="qcard">
+      <div class="qcard-tags">
+        <span class="tag" id="q-cat">···</span>
+        <span class="tag tag-diff" id="q-diff">···</span>
+      </div>
+      <h2 class="qtext" id="q-text"></h2>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <div class="feedback" id="q-feedback" hidden>
+      <div class="feedback-inner">
+        <p class="fb-title" id="fb-title"></p>
+        <p class="fb-exp" id="fb-exp"></p>
+        <button class="btn btn-primary" id="btn-next">السؤال التالي</button>
+      </div>
+    </div>
+
+    <div class="helpers" id="helpers">
+      <button class="help-btn" data-help="fifty">
+        <svg class="ico"><use href="#ic-cut"/></svg>
+        <span>حذف إجابتين</span><b id="h-fifty">2</b>
+      </button>
+      <button class="help-btn" data-help="hint">
+        <svg class="ico"><use href="#ic-bulb"/></svg>
+        <span>تلميح</span><b id="h-hint">2</b>
+      </button>
+      <button class="help-btn" data-help="skip">
+        <svg class="ico"><use href="#ic-skip"/></svg>
+        <span>تجاوز</span><b id="h-skip">1</b>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= نتيجة المرحلة ================= -->
+  <section class="screen" id="screen-result">
+    <div class="result">
+      <div class="result-badge" id="res-badge"><svg class="ico ico-xl"><use href="#ic-trophy"/></svg></div>
+      <h2 class="result-title" id="res-title">أحسنت!</h2>
+      <p class="result-sub" id="res-sub"></p>
+      <div class="stars" id="res-stars"></div>
+      <div class="result-grid">
+        <div class="stat"><b id="res-correct">0</b><span>صحيحة</span></div>
+        <div class="stat"><b id="res-wrong">0</b><span>خاطئة</span></div>
+        <div class="stat"><b id="res-points">0</b><span>نقاط</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-res-primary">المرحلة التالية</button>
+        <button class="btn btn-ghost" id="btn-res-retry">إعادة المرحلة</button>
+        <button class="btn btn-link" data-go="stages">كل المراحل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= انتهاء المحاولات ================= -->
+  <section class="screen" id="screen-lives">
+    <div class="result">
+      <div class="result-badge result-badge--bad"><svg class="ico ico-xl"><use href="#ic-heart"/></svg></div>
+      <h2 class="result-title">انتهت المحاولات</h2>
+      <p class="result-sub" id="lives-sub">خمس إجابات خاطئة أنهت هذه الجولة.</p>
+      <div class="result-grid">
+        <div class="stat"><b id="lives-correct">0</b><span>صحيحة</span></div>
+        <div class="stat"><b id="lives-wrong">0</b><span>خاطئة</span></div>
+        <div class="stat"><b id="lives-left">0</b><span>أسئلة متبقية</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-lives-retry">إعادة المحاولة بأسئلة جديدة</button>
+        <button class="btn btn-link" data-go="stages">كل المراحل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الفوز ================= -->
+  <section class="screen" id="screen-win">
+    <div class="result result--win">
+      <div class="result-badge result-badge--gold"><svg class="ico ico-xl"><use href="#ic-trophy"/></svg></div>
+      <h2 class="result-title">أكملت الرحلة!</h2>
+      <p class="result-sub">وصلت إلى المرحلة الخمسين. أنت الآن في قمة تحدي العقول.</p>
+      <div class="result-grid">
+        <div class="stat"><b id="win-points">0</b><span>نقاط</span></div>
+        <div class="stat"><b id="win-stars">0</b><span>نجوم</span></div>
+        <div class="stat"><b id="win-level">1</b><span>المستوى</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" data-go="stats">شاهد إحصائياتك</button>
+        <button class="btn btn-link" data-go="stages">رجوع للمراحل</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= الإحصائيات ================= -->
+  <section class="screen" id="screen-stats">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">الإحصائيات والإنجازات</h2>
+      <span class="topbar-spacer"></span>
+    </header>
+    <div class="stats-grid" id="stats-grid"></div>
+    <h3 class="section-title">أداؤك في الأقسام</h3>
+    <div class="cat-stats" id="cat-stats"></div>
+    <h3 class="section-title">الإنجازات</h3>
+    <div class="badges" id="badges"></div>
+  </section>
+
+  <!-- ================= الإعدادات ================= -->
+  <section class="screen" id="screen-settings">
+    <header class="topbar">
+      <button class="icon-btn" data-back="home" aria-label="رجوع"><svg class="ico"><use href="#ic-back"/></svg></button>
+      <h2 class="topbar-title">الإعدادات</h2>
+      <span class="topbar-spacer"></span>
+    </header>
+    <div class="settings-list">
+      <label class="setting">
+        <span>المؤثرات الصوتية</span>
+        <input type="checkbox" id="set-sound" class="switch">
+      </label>
+      <label class="setting">
+        <span>الحركات والمؤثرات البصرية</span>
+        <input type="checkbox" id="set-anim" class="switch">
+      </label>
+      <label class="setting">
+        <span>إظهار تفسير الإجابة</span>
+        <input type="checkbox" id="set-exp" class="switch">
+      </label>
+    </div>
+    <h3 class="section-title">بيانات اللعبة</h3>
+    <div class="settings-list">
+      <button class="setting setting--btn" id="btn-reset-progress">تصفير التقدم والنتائج</button>
+      <button class="setting setting--btn" id="btn-reset-used">مسح سجل الأسئلة المستخدمة</button>
+    </div>
+    <p class="muted small">الإصدار 1.0 · كل شيء يعمل بدون إنترنت.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modal-title">تأكيد</h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-no">إلغاء</button>
+        <button class="btn btn-primary" id="modal-yes">تأكيد</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   questions.js — التعريفات العامة: الأقسام والفئات العمرية
+   (هذا الملف يُدمج أولًا، ثم ملفات البنك q_a…q_e)
+   ========================================================= */
+window.QBANK = window.QBANK || {};
+
+/* الأقسام العشرة */
+window.CATEGORIES = [
+  { id: "gen",   name: "معلومات عامة",              desc: "أسئلة منوعة من كل مجال",        icon: "ic-gen",   color: "#38bdf8" },
+  { id: "sport", name: "كرة القدم والرياضة",          desc: "لاعبون وبطولات ومباريات",       icon: "ic-sport", color: "#34d399" },
+  { id: "pol",   name: "السياسة والتاريخ السياسي",    desc: "دول ومنظمات وأحداث سياسية",     icon: "ic-pol",   color: "#f59e0b" },
+  { id: "art",   name: "الفن والأفلام والمشاهير",     desc: "سينما ولوحات وموسيقى",          icon: "ic-art",   color: "#f472b6" },
+  { id: "rel",   name: "المعلومات الدينية الإسلامية", desc: "أركان وعبادات وسيرة",           icon: "ic-rel",   color: "#a3e635" },
+  { id: "sci",   name: "العلوم والتكنولوجيا",         desc: "فيزياء وأحياء وحاسوب",          icon: "ic-sci",   color: "#22d3ee" },
+  { id: "hist",  name: "التاريخ والجغرافيا",          desc: "حضارات ودول ومدن وأنهار",       icon: "ic-hist",  color: "#c084fc" },
+  { id: "logic", name: "الألغاز والتفكير المنطقي",    desc: "ألغاز وأحجيات تحتاج تفكيرًا",   icon: "ic-logic", color: "#fb923c" },
+  { id: "iq",    name: "الذكاء وسرعة البديهة",        desc: "حساب ذهني وأنماط وأرقام",       icon: "ic-iq",    color: "#facc15" },
+  { id: "mixed", name: "الوضع المتنوع",              desc: "كل الأقسام معًا",               icon: "ic-mixed", color: "#7c5cff" }
+];
+
+/* الفئات العمرية ومستويات الصعوبة المسموح بها لكل فئة */
+window.AGES = [
+  { id: "a6_9",   label: "6-9 سنوات",   desc: "أسئلة سهلة جدًا ومناسبة للأطفال", diffs: [1] },
+  { id: "a10_12", label: "10-12 سنة",   desc: "أسئلة سهلة ومتوسطة",              diffs: [1, 2] },
+  { id: "a13_15", label: "13-15 سنة",   desc: "أسئلة متوسطة",                    diffs: [2, 3] },
+  { id: "a16_18", label: "16-18 سنة",   desc: "أسئلة متوسطة وصعبة",              diffs: [3, 4] },
+  { id: "a19_30", label: "19-30 سنة",   desc: "أسئلة متنوعة ومتدرجة",            diffs: [2, 3, 4, 5] },
+  { id: "a30p",   label: "أكبر من 30",    desc: "أسئلة أعمق وأكثر تحديًا",         diffs: [3, 4, 5] }
+];
+
+window.DIFF_NAMES = { 1: "سهل جدًا", 2: "سهل", 3: "متوسط", 4: "صعب", 5: "صعب جدًا" };
+window.STAGE_COUNT = 50;
+window.Q_PER_STAGE = 15;
+window.PASS_CORRECT = 11;
+window.LIVES = 5;
+/* ===========================================================
+   questions.js — بنك الأسئلة (جزء 1)
+   كل سؤال: [نص السؤال، خيار1، خيار2، خيار3، خيار4، فهرس الإجابة الصحيحة (0-3)، التفسير]
+   مستويات الصعوبة: 1 = سهل جدًا (أطفال) … 5 = صعب
+   =========================================================== */
+window.QBANK = window.QBANK || {};
+
+/* ---------- 1) معلومات عامة ---------- */
+window.QBANK.gen = {
+  1: [
+    ["كم عدد أيام الأسبوع؟", "خمسة", "ستة", "سبعة", "ثمانية", 2, "الأسبوع سبعة أيام تبدأ من السبت وتنتهي بالجمعة."],
+    ["ما لون السماء في يوم صافٍ؟", "أخضر", "أزرق", "أحمر", "أسود", 1, "السماء تبدو زرقاء بسبب تشتت ضوء الشمس في الهواء."],
+    ["كم عدد أرجل العنكبوت؟", "أربع", "ست", "ثماني", "عشر", 2, "العنكبوت من العنكبيات وله ثماني أرجل، وليس حشرة."],
+    ["أي حيوان يُعرف بأنه «ملك الغابة»؟", "النمر", "الأسد", "الفيل", "الدب", 1, "الأسد يُلقَّب بملك الغابة لشجاعته وقوته."],
+    ["كم عدد أصابع اليد الواحدة؟", "ثلاثة", "أربعة", "خمسة", "ستة", 2, "لكل يد خمسة أصابع بما فيها الإبهام."],
+    ["ما الحيوان الذي يعطينا الحليب؟", "الدجاجة", "البقرة", "القطة", "العصفور", 1, "البقرة أكثر حيوان يُستخدم لإنتاج الحليب."],
+    ["ما عاصمة مصر؟", "الإسكندرية", "القاهرة", "أسوان", "طنطا", 1, "القاهرة هي عاصمة مصر وأكبر مدنها."],
+    ["أي طائر لا يطير ويعيش في القطب الجنوبي؟", "البطريق", "الحمام", "النعام", "الصقر", 0, "البطريق يسبح بسرعة لكنه لا يطير."],
+    ["كم عينًا للإنسان؟", "واحدة", "اثنتان", "ثلاث", "أربع", 1, "الإنسان له عينان تساعده على تقدير المسافات."],
+    ["ما اسم النجم الذي يضيء الأرض نهارًا؟", "القمر", "الشمس", "المشتري", "النجم القطبي", 1, "الشمس نجم قريب من الأرض ونورها يصل في 8 دقائق تقريبًا."],
+    ["أي فاكهة لونها أصفر وشكلها منحنٍ؟", "التفاح", "الموز", "العنب", "البرتقال", 1, "الموز غني بالبوتاسيوم وشكله منحنٍ وطعمه حلو."],
+    ["كم شهرًا في السنة؟", "عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", 2, "السنة الميلادية 12 شهرًا."],
+    ["ما الأداة التي نستخدمها لقص الورق؟", "الملعقة", "المقص", "المشط", "المرآة", 1, "المقص أداة ذات شفرتين تقطع الورق والقماش."],
+    ["أين يعيش السمك؟", "في الرمل", "في الماء", "في الأشجار", "في الجبال", 1, "الأسماك تتنفس بالخياشيم من الماء ولذلك تعيش فيه."],
+    ["كم عدد أرجل القط؟", "اثنتان", "ثلاث", "أربع", "ست", 2, "القط حيوان ثديي له أربع أرجل."],
+    ["ما الفصل الذي يأتي بعد الشتاء؟", "الصيف", "الخريف", "الربيع", "المطر", 2, "بعد الشتاء يأتي الربيع ثم الصيف ثم الخريف."]
+  ],
+  2: [
+    ["كم عدد أيام السنة الكبيسة؟", "365 يومًا", "366 يومًا", "360 يومًا", "370 يومًا", 1, "السنة الكبيسة 366 يومًا لأن فبراير يصبح 29 يومًا."],
+    ["ما عاصمة فرنسا؟", "ليون", "مرسيليا", "باريس", "نيس", 2, "باريس عاصمة فرنسا وأشهر مدنها."],
+    ["ما أكبر قارة في العالم؟", "أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية", 1, "آسيا أكبر القارات مساحةً وأكثرها سكانًا."],
+    ["كم لونًا في قوس قزح كما يُعدّ تقليديًا؟", "خمسة", "ستة", "سبعة", "تسعة", 2, "يُعدّ قوس قزح عادةً بسبعة ألوان من الأحمر إلى البنفسجي."],
+    ["ما عملة اليابان؟", "اليوان", "الين", "الوون", "الروبية", 1, "الين الياباني هو عملة اليابان."],
+    ["ما أكبر محيط في العالم؟", "الأطلنطي", "الهندي", "المحيط الهادي", "المتجمد الشمالي", 2, "المحيط الهادي أكبر وأعمق المحيطات."],
+    ["كم حرفًا في الأبجدية العربية؟", "26 حرفًا", "28 حرفًا", "30 حرفًا", "24 حرفًا", 1, "الأبجدية العربية 28 حرفًا من الألف إلى الياء."],
+    ["أي كوكب يُسمى الكوكب الأحمر؟", "عطارد", "الزهرة", "المريخ", "زحل", 2, "لون المريخ مائل للحمرة بسبب أكسيد الحديد في ترابه."],
+    ["كم دقيقة في الساعة الواحدة؟", "45 دقيقة", "60 دقيقة", "90 دقيقة", "100 دقيقة", 1, "الساعة 60 دقيقة، والدقيقة 60 ثانية."],
+    ["ما أسرع حيوان بري في العالم؟", "الحصان", "الفهد", "الغزال", "الأسد", 1, "الفهد (الشيتا) أسرع حيوان بري وتصل سرعته لنحو 110 كم/س."],
+    ["ما الجهاز الذي يقيس درجة الحرارة؟", "البارومتر", "الترمومتر", "الأميتر", "الميزان", 1, "الترمومتر يقيس الحرارة، والبارومتر يقيس الضغط الجوي."],
+    ["ما أكبر دولة عربية مساحةً؟", "مصر", "السعودية", "الجزائر", "السودان", 2, "الجزائر أكبر دولة عربية وأفريقية مساحةً."],
+    ["كم قارة في العالم؟", "خمس", "ست", "سبع", "ثماني", 2, "القارات سبع: آسيا وأفريقيا وأوروبا وأمريكا الشمالية والجنوبية وأستراليا وأنتاركتيكا."],
+    ["من أي نبات يُصنع الخبز أساسًا؟", "الأرز", "القمح", "الذرة", "الشعير", 1, "دقيق القمح هو الأساس في صناعة الخبز."],
+    ["ما الكوكب الأقرب إلى الشمس؟", "الزهرة", "عطارد", "الأرض", "المريخ", 1, "عطارد أقرب الكواكب إلى الشمس."]
+  ],
+  3: [
+    ["كم عدد أعضاء الأمم المتحدة حاليًا؟", "180", "193", "205", "170", 1, "الأمم المتحدة تضم 193 دولة عضوًا."],
+    ["ما عاصمة أستراليا؟", "سيدني", "ملبورن", "كانبرا", "بيرث", 2, "كانبرا هي العاصمة، أما سيدني فالمدينة الأكبر."],
+    ["ما عملة المملكة المتحدة؟", "اليورو", "الجنيه الإسترليني", "الدولار", "الفرنك", 1, "بريطانيا تحتفظ بالجنيه الإسترليني ولم تنضم لليورو."],
+    ["ما أصغر دولة في العالم مساحةً؟", "موناكو", "الفاتيكان", "مالطا", "سان مارينو", 1, "الفاتيكان أصغر دولة في العالم بمساحة تقارب 0.44 كم²."],
+    ["ما البحر الذي يفصل مصر عن السعودية؟", "البحر المتوسط", "البحر الأحمر", "بحر العرب", "الخليج العربي", 1, "البحر الأحمر يقع بين مصر والسعودية."],
+    ["ما المضيق الذي يربط البحر المتوسط بالمحيط الأطلنطي؟", "البوسفور", "جبل طارق", "هرمز", "السويس", 1, "مضيق جبل طارق يربط المتوسط بالأطلنطي."],
+    ["كم مربعًا على رقعة الشطرنج؟", "36", "49", "64", "81", 2, "الرقعة 8×8 أي 64 مربعًا."],
+    ["من يُنسب إليه اختراع المصباح الكهربائي العملي؟", "نيكولا تسلا", "توماس إديسون", "جراهام بيل", "ماركوني", 1, "إديسون طوّر مصباحًا عمليًا طويل العمر عام 1879."],
+    ["ما أكثر دولة سكانًا في العالم حاليًا؟", "الصين", "الهند", "الولايات المتحدة", "إندونيسيا", 1, "تجاوزت الهند الصين في عدد السكان عام 2023."],
+    ["ما وحدة قياس القوة؟", "الجول", "النيوتن", "الواط", "الباسكال", 1, "النيوتن وحدة القوة، والجول وحدة الطاقة."],
+    ["ما أكبر صحراء حارة في العالم؟", "الربع الخالي", "الصحراء الكبرى", "صحراء غوبي", "كالاهاري", 1, "الصحراء الكبرى في أفريقيا أكبر صحراء حارة."],
+    ["كم عدد الدول العربية؟", "18", "20", "22", "25", 2, "الدول الأعضاء في جامعة الدول العربية 22 دولة."],
+    ["ما أكبر جزيرة في العالم؟", "مدغشقر", "جرينلاند", "بورنيو", "نيو جينيا", 1, "جرينلاند أكبر جزيرة، وأستراليا تُعدّ قارة لا جزيرة."],
+    ["ما اسم أعلى قمة في أفريقيا؟", "جبل كينيا", "كليمنجارو", "جبل طارق", "أتلس", 1, "كليمنجارو في تنزانيا أعلى قمة أفريقية بنحو 5895 م."],
+    ["ما أكبر مدينة عربية من حيث عدد السكان؟", "بغداد", "القاهرة", "الرياض", "الدار البيضاء", 1, "القاهرة الكبرى أكبر تجمع سكاني عربي."]
+  ],
+  4: [
+    ["من تتلمذ عليه أرسطو؟", "سقراط", "أفلاطون", "فيثاغورس", "أبقراط", 1, "أرسطو تتلمذ على أفلاطون ثم علّم الإسكندر الأكبر."],
+    ["ما أكبر خليج في العالم؟", "خليج المكسيك", "الخليج العربي", "خليج البنغال", "خليج هدسون", 0, "خليج المكسيك أكبر الخلجان مساحةً."],
+    ["ما أعلى شلال في العالم؟", "شلالات نياجرا", "شلالات آنجل", "شلالات فيكتوريا", "شلالات إجوازو", 1, "شلالات آنجل في فنزويلا ارتفاعها نحو 979 م."],
+    ["ما أخفض نقطة على سطح الأرض؟", "البحر الميت", "منخفض القطارة", "وادي الموت", "بحر قزوين", 0, "سطح البحر الميت أخفض نقطة يابسة على الأرض."],
+    ["كم لغة رسمية في الأمم المتحدة؟", "أربع", "خمس", "ست", "ثماني", 2, "اللغات الرسمية: العربية والصينية والإنجليزية والفرنسية والروسية والإسبانية."],
+    ["ما وحدة قياس شدة التيار الكهربائي؟", "الفولت", "الأمبير", "الأوم", "الواط", 1, "الأمبير وحدة التيار، والفولت وحدة الجهد."],
+    ["من يُنسب إليه اختراع الهاتف؟", "أديسون", "جراهام بيل", "ماركوني", "أينشتاين", 1, "ألكسندر جراهام بيل حصل على أول براءة اختراع للهاتف عام 1876."],
+    ["ما عاصمة كندا؟", "تورونتو", "مونتريال", "أوتاوا", "فانكوفر", 2, "أوتاوا هي العاصمة الفيدرالية، وتورونتو أكبر مدينة."],
+    ["ما أصغر قارة في العالم مساحةً؟", "أوروبا", "أستراليا", "أنتاركتيكا", "أمريكا الجنوبية", 1, "أستراليا أصغر القارات مساحةً."],
+    ["في أي دولة يقع مسجد قرطبة الكبير؟", "المغرب", "إسبانيا", "تركيا", "تونس", 1, "مسجد قرطبة في الأندلس بإسبانيا، وحُوّل لكنيسة لاحقًا."],
+    ["ما الغاز الأكثر وفرة في الغلاف الجوي للأرض؟", "الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين", 1, "النيتروجين نحو 78% من الهواء، والأكسجين 21%."],
+    ["ما اسم الجهاز الذي يقيس قوة الزلازل؟", "مقياس ريختر", "البارومتر", "الترمومتر", "الأمبيرمتر", 0, "مقياس ريختر يقيس قوة الزلازل."],
+    ["ما الدولة التي تمتلك أكبر عدد من الجيران البريين؟", "روسيا", "الصين", "البرازيل", "ألمانيا", 1, "الصين تشترك في حدود برية مع 14 دولة."],
+    ["ما الاسم العلمي للجهاز الذي يضخ الدم في الجسم؟", "الكبد", "القلب", "الرئة", "الكلية", 1, "القلب عضلة تضخ الدم إلى كل الجسم."]
+  ],
+  5: [
+    ["كم عدد الدول الأعضاء في الاتحاد الأوروبي؟", "25", "27", "28", "30", 1, "بعد انسحاب بريطانيا أصبح عدد الأعضاء 27 دولة."],
+    ["ما أعلى قمة في أمريكا الجنوبية؟", "أكونكاجوا", "كوتوباكسي", "تشيمبورازو", "أوخوس ديل سالادو", 0, "أكونكاجوا في الأرجنتين ارتفاعها نحو 6961 م."],
+    ["ما أول دولة منحت المرأة حق التصويت على المستوى الوطني؟", "الولايات المتحدة", "نيوزيلندا", "فرنسا", "السويد", 1, "نيوزيلندا منحت المرأة حق التصويت عام 1893."],
+    ["في أي سنة تأسست منظمة الصحة العالمية؟", "1919", "1945", "1948", "1960", 2, "تأسست منظمة الصحة العالمية عام 1948 وتتبع الأمم المتحدة."],
+    ["ما أكبر بحيرة عذبة من حيث المساحة في العالم؟", "بحيرة فيكتوريا", "بحيرة سوبيريور", "بحيرة بايكال", "بحيرة ميشيغان", 1, "سوبيريور أكبر البحيرات العذبة مساحةً، وبايكال أعمقها."],
+    ["في أي دولة تقع صحراء أتاكاما؟", "بيرو", "تشيلي", "الأرجنتين", "بوليفيا", 1, "أتاكاما في شمال تشيلي وهي من أجفّ أماكن الأرض."],
+    ["ما أطول سلسلة جبال في العالم فوق سطح الأرض؟", "الهيمالايا", "الأنديز", "روكي", "الألب", 1, "سلسلة الأنديز تمتد نحو 7000 كم على طول أمريكا الجنوبية."],
+    ["من كتب رواية «الجريمة والعقاب»؟", "تولستوي", "دوستويفسكي", "تشيخوف", "غوغول", 1, "فيودور دوستويفسكي نشرها عام 1866."],
+    ["ما عاصمة نيوزيلندا؟", "أوكلاند", "ويلينغتون", "كرايستشيرش", "دنيدن", 1, "ويلينغتون العاصمة، وأوكلاند أكبر مدينة."],
+    ["ما الدولة الرائدة عالميًا في استخدام الطاقة الحرارية الجوفية؟", "اليابان", "آيسلندا", "النرويج", "إيطاليا", 1, "آيسلندا تغطي معظم احتياجاتها من الطاقة الجوفية."],
+    ["ما البحر الذي يفصل السويد عن فنلندا؟", "بحر الشمال", "بحر البلطيق", "البحر الأسود", "بحر قزوين", 1, "خليج بوثنيا جزء من بحر البلطيق ويفصل بينهما."],
+    ["ما العنصر الأكثر وفرة في القشرة الأرضية؟", "الحديد", "الأكسجين", "السيليكون", "الألومنيوم", 1, "الأكسجين أكثر العناصر وفرة في القشرة، يليه السيليكون."],
+    ["في أي سنة هبط الإنسان على سطح القمر لأول مرة؟", "1965", "1969", "1972", "1959", 1, "أبولو 11 هبطت في يوليو 1969."],
+    ["ما الاسم الذي يُطلق على خط الطول صفر؟", "خط الاستواء", "خط جرينتش", "مدار السرطان", "خط التاريخ الدولي", 1, "خط جرينتش يمر بمرصد جرينتش في لندن."],
+    ["كم عدد أضلاع الشكل السداسي؟", "خمسة", "ستة", "سبعة", "ثمانية", 1, "السداسي ستة أضلاع وستة زوايا."]
+  ]
+};
+
+/* ---------- 2) كرة القدم والرياضة ---------- */
+window.QBANK.sport = {
+  1: [
+    ["كم عدد لاعبي فريق كرة القدم داخل الملعب؟", "خمسة", "سبعة", "أحد عشر", "تسعة", 2, "كل فريق يلعب بـ11 لاعبًا بينهم حارس المرمى."],
+    ["بأي جزء من الجسم يلعب اللاعب الكرة عادةً؟", "اليد", "القدم", "الرأس فقط", "الظهر", 1, "كرة القدم تُلعب بالقدم أساسًا، والحارس وحده يستخدم يديه داخل منطقة الجزاء."],
+    ["ما اللون المعتاد لكارت الإنذار في كرة القدم؟", "الأحمر", "الأصفر", "الأزرق", "الأخضر", 1, "الكارت الأصفر إنذار، والأحمر طرد."],
+    ["كم عدد أشواط مباراة كرة القدم؟", "شوط واحد", "شوطان", "ثلاثة", "أربعة", 1, "المباراة شوطان مدة كل منهما 45 دقيقة."],
+    ["ما الرياضة التي يُستخدم فيها مضرب وكرة صفراء صغيرة على ملعب بعشب؟", "كرة السلة", "التنس", "السباحة", "الملاكمة", 1, "التنس يُلعب بمضرب وكرة على ملعب مقسم بشبكة."],
+    ["كم عدد لاعبي فريق كرة السلة داخل الملعب؟", "خمسة", "ستة", "سبعة", "أربعة", 0, "كل فريق في كرة السلة يلعب بخمسة لاعبين."],
+    ["ما اسم البطولة التي تلعبها المنتخبات كل أربع سنوات؟", "دوري الأبطال", "كأس العالم", "الدوري المحلي", "السوبر", 1, "كأس العالم لكرة القدم تقام كل أربع سنوات."],
+    ["أين يدخل الحارس الكرة بيديه؟", "في أي مكان", "داخل منطقة الجزاء", "خارج الملعب", "عند الركنية", 1, "الحارس يستخدم يديه داخل منطقة الجزاء فقط."],
+    ["ما الرياضة التي تُلعب في حوض ماء؟", "السباحة", "الجري", "المصارعة", "الجمباز", 0, "السباحة رياضة مائية تُمارس في حوض أو بحر."],
+    ["كم عدد الحلقات في شعار الألعاب الأولمبية؟", "ثلاث", "أربع", "خمس", "ست", 2, "الحلقات الخمس ترمز للقارات الخمس المأهولة."],
+    ["ماذا يسمى اللاعب الذي يحمي المرمى؟", "المدافع", "حارس المرمى", "المهاجم", "الحكم", 1, "حارس المرمى هو من يحمي المرمى من الأهداف."],
+    ["ما الشيء الذي يستخدمه الحكم لتنبيه اللاعبين؟", "الصافرة", "الجرس", "الطبل", "الميكروفون", 0, "الحكم يستخدم الصافرة (ال whistle) لإيقاف اللعب."],
+    ["في أي رياضة نستخدم سلة وحلقة عالية؟", "كرة القدم", "كرة السلة", "التنس", "الكريكيت", 1, "كرة السلة تُلعب برميات داخل حلقة مرتفعة."],
+    ["ما اسم المكان الذي تُقام فيه المباريات؟", "المطبخ", "الملعب", "المكتبة", "المصنع", 1, "المباريات تُقام في ملاعب رياضية."],
+    ["كم مرة تُضرب الكرة في التنس لتسجيل نقطة؟", "لا يُهم", "عندما يعجز الخصم عن إرجاعها", "عند الضرب بقوة فقط", "عند لمس الشبكة", 1, "النقطة تُحسب عندما لا يستطيع الخصم إرجاع الكرة بشكل صحيح."],
+    ["ما الرياضة التي يقوم فيها اللاعب برفع أثقال؟", "رفع الأثقال", "السباحة", "التنس", "كرة اليد", 0, "رفع الأثقال رياضة قوة تعتمد على رفع أوزان كبيرة."]
+  ],
+  2: [
+    ["كم دقيقة مدة شوط كرة القدم؟", "30", "40", "45", "60", 2, "كل شوط 45 دقيقة، مع وقت بدل ضائع."],
+    ["من فاز بكأس العالم 2018؟", "ألمانيا", "فرنسا", "البرازيل", "كرواتيا", 1, "فرنسا فازت على كرواتيا 4-2 في نهائي 2018."],
+    ["ما الدولة التي فازت بكأس العالم 2022؟", "فرنسا", "الأرجنتين", "البرازيل", "المغرب", 1, "الأرجنتين فازت على فرنسا بركلات الترجيح في نهائي 2022."],
+    ["كم عدد لاعبي فريق الكرة الطائرة في الملعب؟", "خمسة", "ستة", "سبعة", "أحد عشر", 1, "كل فريق في الكرة الطائرة يلعب بستة لاعبين."],
+    ["ما أكبر ملعب في العالم من حيث السعة تقريبًا؟", "ملعب ماراكانا", "ملعب رونغرادو ماي دي", "كامب نو", "ويمبلي", 1, "ملعب رونغرادو ماي دي في كوريا الشمالية يتسع لنحو 114 ألفًا."],
+    ["ما النادي الأكثر تتويجًا بدوري أبطال أوروبا؟", "برشلونة", "ريال مدريد", "ميلان", "بايرن ميونخ", 1, "ريال مدريد أكثر الأندية فوزًا بدوري أبطال أوروبا."],
+    ["في أي رياضة يُستخدم مصطلح «سلام دانك»؟", "كرة القدم", "كرة السلة", "التنس", "السباحة", 1, "السلام دانك تسجيل في السلة بقفز ووضع الكرة مباشرة فيها."],
+    ["ما عدد اللاعبين في فريق كرة اليد داخل الملعب؟", "خمسة", "ستة", "سبعة", "ثمانية", 2, "كل فريق في كرة اليد يلعب بسبعة لاعبين بينهم حارس."],
+    ["كم مرة فازت البرازيل بكأس العالم؟", "ثلاث", "أربع", "خمس", "ست", 2, "البرازيل فازت بخمس نسخ: 1958 و1962 و1970 و1994 و2002."],
+    ["ما الجائزة التي تُمنح لأفضل لاعب كرة قدم في العالم؟", "الكرة الذهبية", "الكرة الفضية", "الحذاء الذهبي", "الكأس الذهبية", 0, "الكرة الذهبية جائزة مجلة فرانس فوتبول لأفضل لاعب."],
+    ["أي دولة عربية وصلت لنصف نهائي كأس العالم 2022؟", "مصر", "المغرب", "تونس", "الجزائر", 1, "المغرب أول منتخب عربي وأفريقي يصل لنصف النهائي."],
+    ["كم لاعبًا في فريق البيسبول داخل الملعب؟", "سبعة", "ثمانية", "تسعة", "عشرة", 2, "فريق البيسبول يلعب بتسعة لاعبين."],
+    ["ما اسم البطولة الأوروبية للأندية الكبرى؟", "الدوري الأوروبي", "دوري أبطال أوروبا", "كأس العالم للأندية", "السوبر الأوروبي", 1, "دوري أبطال أوروبا أهم بطولة أندية في أوروبا."],
+    ["في أي مدينة أُقيمت أولمبياد 2021 (المؤجلة من 2020)؟", "ريو دي جانيرو", "طوكيو", "باريس", "لندن", 1, "أولمبياد طوكيو 2020 أُقيم صيف 2021 بسبب الجائحة."],
+    ["ما طول ماراثون الجري الرسمي؟", "21.1 كم", "42.195 كم", "50 كم", "10 كم", 1, "ماراثون الجري 42.195 كيلومترًا."]
+  ],
+  3: [
+    ["من هو الهداف التاريخي لكأس العالم؟", "بيليه", "ميروسلاف كلوزه", "رونالدو", "ليونيل ميسي", 1, "كلوزه سجل 16 هدفًا في كأس العالم."],
+    ["من فاز بكأس العالم 2010؟", "هولندا", "إسبانيا", "ألمانيا", "أوروغواي", 1, "إسبانيا فازت على هولندا 1-0 في نهائي 2010."],
+    ["ما النادي الذي يُلقب بـ«البلوغرانا»؟", "ريال مدريد", "برشلونة", "بايرن", "يوفنتوس", 1, "برشلونة يُلقب بالبلوغرانا نسبة لألوان النادي."],
+    ["كم مرة فازت إيطاليا بكأس العالم؟", "مرتين", "ثلاث", "أربع", "خمس", 2, "إيطاليا فازت 1934 و1938 و1982 و2006."],
+    ["من هو اللاعب الحاصل على أكبر عدد من الكرات الذهبية؟", "كريستيانو رونالدو", "ليونيل ميسي", "رونالدينيو", "زيدان", 1, "ميسي حصل على الكرة الذهبية أكثر من أي لاعب."],
+    ["ما اسم الملعب الرسمي لنادي ريال مدريد؟", "كامب نو", "سانتياغو برنابيو", "ويمبلي", "سان سيرو", 1, "ريال مدريد يلعب في سانتياغو برنابيو."],
+    ["في أي رياضة يُستخدم مصطلح «نوك أوت»؟", "التنس", "الملاكمة", "السباحة", "الجري", 1, "النوك أوت هو إنهاء المباراة في الملاكمة."],
+    ["كم عدد الحكام المساعدين (الخطوط) في مباراة كرة القدم؟", "واحد", "اثنان", "ثلاثة", "أربعة", 1, "حكمان مساعدان على الخطوط، بالإضافة لحكم الساحة والرابع."],
+    ["أي منتخب فاز بأول نسخة من كأس العالم 1930؟", "البرازيل", "أوروغواي", "إيطاليا", "الأرجنتين", 1, "أوروغواي فازت بكأس العالم الأول على أرضها."],
+    ["ما اسم البطولة القارية للأندية في أفريقيا؟", "دوري أبطال أفريقيا", "كأس الكونفدرالية", "السوبر الأفريقي", "كأس الأمم", 0, "دوري أبطال أفريقيا أهم بطولة أندية في القارة."],
+    ["ما عدد أشواط مباراة كرة السلة في الدوري الأمريكي NBA؟", "شوطان", "ثلاثة", "أربعة", "خمسة", 2, "مباراة NBA أربعة أرباع مدة كل منها 12 دقيقة."],
+    ["من هو أكثر لاعب تتويجًا بدوري أبطال أوروبا؟", "رونالدو", "باكو خينتو", "ميسي", "مالديني", 1, "فرانشيسكو خينتو فاز بالبطولة 6 مرات مع ريال مدريد."],
+    ["ما الرياضة التي تُلعب على طاولة بشبكة في المنتصف؟", "تنس الطاولة", "الإسكواش", "الريشة الطائرة", "البولينج", 0, "تنس الطاولة (البينغ بونغ) يُلعب على طاولة بشبكة."],
+    ["ما الدولة التي استضافت كأس العالم 2022؟", "روسيا", "قطر", "البرازيل", "جنوب أفريقيا", 1, "قطر استضافت مونديال 2022، وهو الأول في الشرق الأوسط."],
+    ["كم عدد اللاعبين في فريق الرغبي (اتحاد الرغبي)؟", "أحد عشر", "ثلاثة عشر", "خمسة عشر", "سبعة", 2, "فريق اتحاد الرغبي 15 لاعبًا."]
+  ],
+  4: [
+    ["من فاز بكأس العالم 2014؟", "الأرجنتين", "ألمانيا", "البرازيل", "هولندا", 1, "ألمانيا فازت على الأرجنتين 1-0 في نهائي 2014."],
+    ["ما المنتخب الذي فاز بكأس أمم أفريقيا 2021 (أقيمت 2022)؟", "مصر", "السنغال", "الجزائر", "الكاميرون", 1, "السنغال فازت على مصر بركلات الترجيح."],
+    ["كم مرة فازت مصر بكأس أمم أفريقيا؟", "خمس", "ست", "سبع", "ثماني", 2, "مصر أكثر منتخب أفريقي تتويجًا بالبطولة بسبع نسخ."],
+    ["من هو الهداف التاريخي للدوري الإنجليزي الممتاز؟", "واين روني", "آلان شيرر", "هاري كين", "محمد صلاح", 1, "آلان شيرر سجل 260 هدفًا في البريميرليغ."],
+    ["ما الرياضة التي تُلعب بمضرب وكرة على ملعب مسوّر بجدران؟", "الإسكواش", "التنس", "الغولف", "الريشة الطائرة", 0, "الإسكواش يُلعب داخل ملعب مغلق بجدران."],
+    ["ما الحدث الرياضي الذي يُقام كل أربع سنوات ويضم رياضات كثيرة؟", "كأس العالم", "الألعاب الأولمبية", "دوري الأبطال", "بطولة العالم لألعاب القوى", 1, "الألعاب الأولمبية الصيفية تُقام كل أربع سنوات."],
+    ["من هو أكثر لاعب تتويجًا بالكرة الذهبية قبل عصر ميسي ورونالدو؟", "بيليه", "ميشيل بلاتيني", "مارادونا", "كرويف", 1, "بلاتيني فاز بالكرة الذهبية ثلاث مرات متتالية."],
+    ["ما اسم النادي الذي يلعب في ملعب «أنفيلد»؟", "مانشستر يونايتد", "ليفربول", "تشيلسي", "آرسنال", 1, "أنفيلد ملعب ليفربول منذ 1892."],
+    ["في أي رياضة يُستخدم مصطلح «هاتريك»؟", "كرة القدم", "السباحة", "الجري", "الغولف", 0, "الهاتريك تسجيل ثلاثة أهداف في مباراة واحدة."],
+    ["كم عدد الأهداف التي سجلها محمد صلاح في موسم 2017-2018 بالبريميرليغ؟", "28", "30", "32", "34", 2, "صلاح سجل 32 هدفًا في ذلك الموسم محققًا الحذاء الذهبي."],
+    ["ما الرياضة التي يُستخدم فيها مصطلح «غراند سلام»؟", "التنس", "كرة القدم", "الملاكمة", "السباحة", 0, "الغراند سلام في التنس الفوز بأربع بطولات كبرى في سنة."],
+    ["من هو أسرع لاعب في التاريخ في سباق 100 متر؟", "يوسين بولت", "كارل لويس", "تيسون غاي", "أسافا باول", 0, "بولت حقق 9.58 ثانية في برلين 2009."],
+    ["ما البلد الذي فاز بأول بطولة أوروبية (يورو 1960)؟", "ألمانيا", "الاتحاد السوفيتي", "إيطاليا", "فرنسا", 1, "الاتحاد السوفيتي فاز على يوغوسلافيا في نهائي 1960."],
+    ["ما اسم الكأس التي تُمنح للفائز بدوري أبطال أوروبا؟", "كأس هنري ديلوني", "كأس العالم", "كأس أوروبا", "كأس السوبر", 0, "كأس هنري ديلوني أول مدرب فرنسي اقترح الفكرة."],
+    ["في أي رياضة يُستخدم مصطلح «بينالتي شوت أوت»؟", "كرة القدم", "الغولف", "التنس", "البيسبول", 0, "ركلات الترجيح تُستخدم لحسم المباريات المتعادلة."]
+  ],
+  5: [
+    ["من هو أول لاعب يفوز بكأس العالم كلاعب ثم كمدرب؟", "ديدييه ديشامب", "مارادونا", "بيكنباور", "زيدان", 2, "فرانتس بيكنباور فاز 1974 كلاعب و1990 كمدرب."],
+    ["كم مرة فاز ريال مدريد بدوري أبطال أوروبا حتى 2024؟", "12", "13", "15", "11", 2, "ريال مدريد وصل إلى 15 لقبًا بعد فوزه 2024."],
+    ["ما المنتخب الذي فاز بكأس القارات أكثر من غيره؟", "البرازيل", "فرنسا", "الأرجنتين", "المكسيك", 0, "البرازيل فازت بكأس القارات أربع مرات."],
+    ["من حصل على الكرة الذهبية لأفضل لاعب في كأس العالم 2022؟", "ليونيل ميسي", "كيليان مبابي", "لوكا مودريتش", "كريم بنزيمة", 0, "ميسي حصل على الكرة الذهبية في مونديال 2022."],
+    ["ما اسم أول نادٍ إنجليزي يفوز بدوري أبطال أوروبا؟", "ليفربول", "مانشستر يونايتد", "نوتنغهام فورست", "تشيلسي", 1, "مانشستر يونايتد فاز بالبطولة عام 1968."],
+    ["في أي سنة أُقيمت أول دورة أولمبية حديثة؟", "1896", "1900", "1888", "1912", 0, "أول دورة أولمبية حديثة أُقيمت في أثينا 1896."],
+    ["من هو الحكم الوحيد الذي أدار نهائي كأس العالم مرتين؟", "بييرلويجي كولينا", "هوارد ويب", "رافشان إيرماتوف", "نيستور بيتانا", 0, "كولينا أدار نهائي 1998 و2002."],
+    ["ما الدولة التي استضافت كأس العالم 1934؟", "إيطاليا", "فرنسا", "البرازيل", "الأوروغواي", 0, "إيطاليا استضافت وفازت بنسخة 1934."],
+    ["كم مرة فاز منتخب ألمانيا بكأس العالم؟", "ثلاث", "أربع", "خمس", "ست", 1, "ألمانيا فازت 1954 و1974 و1990 و2014."],
+    ["ما الاسم الرسمي لأعلى بطولة كرة قدم للأندية عالميًا؟", "كأس الإنتركونتيننتال", "كأس العالم للأندية", "كأس السوبر", "الدوري العالمي", 1, "كأس العالم للأندية تنظمها الفيفا سنويًا."],
+    ["من هو أول منتخب عربي يشارك في كأس العالم؟", "مصر", "المغرب", "تونس", "الجزائر", 0, "مصر شاركت في مونديال 1934 بإيطاليا."],
+    ["ما الرياضة التي تُمارس في بطولة ويمبلدون؟", "التنس", "الغولف", "الكريكيت", "الرغبي", 0, "ويمبلدون أقدم بطولة تنس في العالم."],
+    ["كم عدد أشواط مسابقة السباحة الحرة في الأولمبياد كحد أقصى؟", "10 كم", "5 كم", "1.5 كم", "20 كم", 0, "سباق المياه المفتوحة في الأولمبياد 10 كيلومترات."],
+    ["من هو اللاعب الذي حصل على أكبر عدد من الكرات الذهبية في السبعينيات؟", "كرويف", "بيكنباور", "بلاتيني", "كيغان", 0, "يوهان كرويف فاز بالكرة الذهبية ثلاث مرات."],
+    ["ما المنتخب الذي فاز بكأس آسيا أكثر من غيره؟", "السعودية", "اليابان", "إيران", "كوريا الجنوبية", 1, "اليابان أكثر منتخب فوزًا بكأس آسيا."]
+  ]
+};
+/* questions.js — جزء 2: السياسة والتاريخ السياسي + الفن والأفلام */
+window.QBANK = window.QBANK || {};
+
+/* ---------- 3) السياسة والتاريخ السياسي ---------- */
+window.QBANK.pol = {
+  1: [
+    ["ماذا نسمي الشخص الذي يحكم دولة؟", "الرئيس أو الملك", "المدرس", "الطبيب", "المهندس", 0, "رئيس الدولة هو من يحكمها، ويكون رئيسًا أو ملكًا حسب نظامها."],
+    ["ما اسم المكان الذي يجتمع فيه الناس للتصويت؟", "المدرسة", "لجنة الانتخابات", "المستشفى", "الملعب", 1, "اللجنة الانتخابية هي مكان الإدلاء بالصوت."],
+    ["ما اسم العلم الذي يمثل الدولة؟", "الرايات", "العلم الوطني", "اللافتة", "الشعار", 1, "العلم الوطني رمز رسمي للدولة."],
+    ["أين يقع مقر الأمم المتحدة الرئيسي؟", "القاهرة", "نيويورك", "باريس", "لندن", 1, "المقر الرئيسي للأمم المتحدة في نيويورك."],
+    ["ما اسم الوثيقة التي تحدد قواعد الدولة؟", "الدستور", "القصة", "الجريدة", "الخريطة", 0, "الدستور أعلى وثيقة قانونية في الدولة."],
+    ["ما الوسيلة التي يختار بها الناس ممثليهم؟", "القرعة", "الانتخابات", "المزاد", "التصويت العشوائي", 1, "الانتخابات هي الوسيلة الديمقراطية لاختيار الممثلين."],
+    ["كم لونًا في علم مصر؟", "لونان", "ثلاثة", "أربعة", "خمسة", 1, "علم مصر أحمر وأبيض وأسود مع نسر ذهبي."],
+    ["ما اسم رئيس الدولة في النظام الملكي؟", "الملك", "الوزير", "السفير", "القاضي", 0, "الملك هو رئيس الدولة في النظام الملكي."],
+    ["ما اسم المبنى الذي تصدر منه القوانين في كثير من الدول؟", "البرلمان", "المتحف", "المطار", "الفندق", 0, "البرلمان هو مجلس النواب الذي يسن القوانين."],
+    ["من يدير شؤون المدينة؟", "المحافظ أو رئيس البلدية", "النجار", "الطيار", "المزارع", 0, "المحافظ أو رئيس البلدية يدير شؤون المدينة."],
+    ["ما الشيء الذي يحمله السفير لتمثيل دولته؟", "جواز سفر دبلوماسي", "بطاقة مكتبة", "تذكرة سفر", "شهادة مدرسية", 0, "السفير يحمل جواز سفر دبلوماسيًا ويمثل دولته."],
+    ["ما اسم الاتفاق بين دولتين؟", "معاهدة", "فاتورة", "قصة", "إعلان تجاري", 0, "المعاهدة اتفاق رسمي مكتوب بين الدول."],
+    ["ماذا نسمي الحدود بين الدول؟", "الحدود السياسية", "الأسوار المنزلية", "الطرق", "الجسور", 0, "الحدود السياسية تفصل بين أراضي الدول."],
+    ["ما هي العملة التي يستخدمها الناس للشراء؟", "النقود", "الكتب", "الملابس", "الأقلام", 0, "النقود وسيلة التبادل الرسمية."],
+    ["من يمثل الدولة أمام الدول الأخرى؟", "السفير", "اللاعب", "المذيع", "الطاهي", 0, "السفير يمثل دولته في الخارج."]
+  ],
+  2: [
+    ["في أي سنة تأسست الأمم المتحدة؟", "1919", "1945", "1950", "1960", 1, "تأسست الأمم المتحدة عام 1945 بعد الحرب العالمية الثانية."],
+    ["ما اسم المنظمة التي تأسست عام 1945 وتضم معظم دول العالم؟", "جامعة الدول العربية", "الأمم المتحدة", "الاتحاد الأوروبي", "الناتو", 1, "الأمم المتحدة أُسست 1945 ومقرها نيويورك."],
+    ["كم عدد أعضاء مجلس الأمن الدائمين؟", "ثلاثة", "أربعة", "خمسة", "سبعة", 2, "الأعضاء الدائمون: أمريكا وروسيا والصين وفرنسا وبريطانيا."],
+    ["ما عاصمة الدولة التي يُطلق عليها «بلاد الشمس المشرقة»؟", "بكين", "طوكيو", "سيول", "بانكوك", 1, "اليابان تُلقب ببلاد الشمس المشرقة وعاصمتها طوكيو."],
+    ["ما نظام الحكم في مصر؟", "ملكي", "جمهوري", "فيدرالي", "ديني", 1, "مصر جمهورية، ورئيسها يُنتخب."],
+    ["ما اسم المجلس الذي يمثل فيه الأعضاء الشعب؟", "مجلس النواب", "مجلس الوزراء", "مجلس الأمن", "مجلس الإدارة", 0, "مجلس النواب يمثل الشعب ويشرّع القوانين."],
+    ["من هو أول أمين عام للأمم المتحدة؟", "تريغفي لي", "بان كي مون", "كوفي عنان", "داغ هامرشولد", 0, "تريغفي لي النرويجي كان أول أمين عام 1946."],
+    ["ما اسم اتفاقية إنهاء الحرب العالمية الثانية مع ألمانيا؟", "معاهدة فرساي", "استسلام ألمانيا 1945", "معاهدة فيينا", "اتفاقية جنيف", 1, "ألمانيا استسلمت في مايو 1945 منهية الحرب في أوروبا."],
+    ["في أي سنة أُعلن تأسيس جامعة الدول العربية؟", "1935", "1945", "1952", "1960", 1, "تأسست جامعة الدول العربية في مارس 1945 بالقاهرة."],
+    ["ما اسم الوثيقة التي تحمي حقوق الإنسان عالميًا؟", "الإعلان العالمي لحقوق الإنسان", "معاهدة فرساي", "اتفاقية التجارة", "معاهدة السلام", 0, "الإعلان العالمي لحقوق الإنسان تبنته الأمم المتحدة 1948."],
+    ["كم عدد أعضاء مجلس الأمن غير الدائمين؟", "خمسة", "عشرة", "خمسة عشر", "عشرون", 1, "عشرة أعضاء غير دائمين يُنتخبون لمدة سنتين."],
+    ["من هو أول رئيس لجمهورية مصر بعد ثورة 1952؟", "جمال عبد الناصر", "محمد نجيب", "أنور السادات", "حسني مبارك", 1, "محمد نجيب أول رئيس بعد إلغاء الملكية 1953."],
+    ["ما اسم الحلف العسكري الذي تأسس عام 1949؟", "الناتو", "حلف وارسو", "الاتحاد الأوروبي", "الأمم المتحدة", 0, "الناتو حلف شمال الأطلنطي تأسس 1949."],
+    ["في أي سنة سقط جدار برلين؟", "1985", "1989", "1991", "1995", 1, "سقط جدار برلين في نوفمبر 1989."],
+    ["ما اسم البرلمان البريطاني؟", "الكونغرس", "مجلس العموم", "مجلس الشيوخ", "الدوما", 1, "البرلمان البريطاني يتكون من مجلس العموم ومجلس اللوردات."]
+  ],
+  3: [
+    ["في أي سنة انتهت الحرب العالمية الأولى؟", "1914", "1917", "1918", "1920", 2, "انتهت بوقف إطلاق النار في نوفمبر 1918."],
+    ["في أي سنة بدأت الحرب العالمية الثانية؟", "1935", "1939", "1941", "1944", 1, "بدأت بغزو ألمانيا لبولندا في سبتمبر 1939."],
+    ["ما الدولة التي أطلقت أول قمر صناعي «سبوتنيك»؟", "الولايات المتحدة", "الاتحاد السوفيتي", "الصين", "بريطانيا", 1, "سبوتنيك 1 أُطلق عام 1957 من الاتحاد السوفيتي."],
+    ["في أي سنة وُقعت معاهدة فرساي؟", "1919", "1920", "1918", "1922", 0, "وُقعت معاهدة فرساي في يونيو 1919."],
+    ["ما اسم حلف وارسو؟", "حلف شرق أوروبي عسكري", "منظمة اقتصادية آسيوية", "حلف أفريقي", "منظمة بحرية", 0, "حلف وارسو حلف عسكري للكتلة الشرقية تأسس 1955."],
+    ["من كان زعيم جنوب أفريقيا بعد نهاية نظام الفصل العنصري؟", "نيلسون مانديلا", "ديزموند توتو", "ثابو مبيكي", "كيم جونغ", 0, "مانديلا أصبح أول رئيس أسود لجنوب أفريقيا عام 1994."],
+    ["في أي سنة تفكك الاتحاد السوفيتي؟", "1989", "1990", "1991", "1993", 2, "تفكك الاتحاد السوفيتي في ديسمبر 1991."],
+    ["ما اسم المنظمة التي تأسست لتحقيق التعاون الاقتصادي الأوروبي ثم أصبحت كيانًا سياسيًا؟", "الاتحاد الأوروبي", "الناتو", "الأمم المتحدة", "الكومنولث", 0, "الاتحاد الأوروبي تطور من المجموعة الاقتصادية الأوروبية."],
+    ["من هو أول رئيس للولايات المتحدة الأمريكية؟", "أبراهام لينكولن", "جورج واشنطن", "توماس جيفرسون", "جون آدامز", 1, "جورج واشنطن أول رئيس أمريكي 1789."],
+    ["في أي سنة ثارت مصر في ثورة 1919؟", "1919", "1922", "1936", "1952", 0, "ثورة 1919 كانت ضد الاحتلال البريطاني."],
+    ["ما اسم الاتفاق الذي أنهى حرب الخليج 1991 رسميًا؟", "قرار مجلس الأمن 687", "معاهدة فرساي", "اتفاقية أوسلو", "معاهدة كامب ديفيد", 0, "القرار 687 حدد شروط وقف إطلاق النار عام 1991."],
+    ["من هو أول رئيس لجمهورية فرنسا الخامسة؟", "شارل ديغول", "فرانسوا ميتران", "جاك شيراك", "ليون بلوم", 0, "ديغول أسس الجمهورية الخامسة عام 1958."],
+    ["في أي سنة أُعلن استقلال الولايات المتحدة؟", "1776", "1783", "1789", "1800", 0, "إعلان الاستقلال الأمريكي في يوليو 1776."],
+    ["ما اسم الثورة التي أطاحت بالشاه في إيران؟", "الثورة الإيرانية 1979", "ثورة 1952", "الثورة الفرنسية", "ثورة أكتوبر", 0, "الثورة الإيرانية 1979 أطاحت بنظام الشاه."],
+    ["من هو الأمين العام للأمم المتحدة الذي حصل على نوبل للسلام عام 2001؟", "كوفي عنان", "بان كي مون", "داغ هامرشولد", "أنطونيو غوتيريش", 0, "كوفي عنان تقاسم الجائزة مع الأمم المتحدة عام 2001."]
+  ],
+  4: [
+    ["في أي سنة وُقعت اتفاقية كامب ديفيد؟", "1975", "1978", "1982", "1994", 1, "وُقعت في سبتمبر 1978 بين مصر وإسرائيل برعاية أمريكية."],
+    ["في أي سنة وُقعت اتفاقية أوسلو؟", "1991", "1993", "1995", "2000", 1, "أوسلو وُقعت في سبتمبر 1993."],
+    ["من هو أول أمين عام للأمم المتحدة من أفريقيا؟", "كوفي عنان", "بطرس غالي", "بان كي مون", "أنطونيو غوتيريش", 1, "بطرس غالي المصري كان أول أمين عام أفريقي 1992-1996."],
+    ["ما اسم الحرب التي دارت بين كوريا الشمالية والجنوبية في الخمسينيات؟", "الحرب الكورية", "حرب فيتنام", "حرب الخليج", "الحرب الباردة", 0, "الحرب الكورية 1950-1953 انتهت بهدنة دون معاهدة سلام."],
+    ["في أي سنة ضمت الصين هونغ كونغ؟", "1997", "1999", "1984", "2000", 0, "بريطانيا أعادت هونغ كونغ للصين في يوليو 1997."],
+    ["ما اسم السياسة التي اتبعها الاتحاد السوفيتي والولايات المتحدة في الحرب الباردة؟", "الردع النووي", "الحياد", "الاستعمار", "الانعزال", 0, "الردع النووي منع المواجهة المباشرة بين القطبين."],
+    ["من هو أول رئيس لجنوب أفريقيا بعد 1994؟", "نيلسون مانديلا", "فريدريك دي كليرك", "ثابو مبيكي", "جاكوب زوما", 0, "مانديلا تولى الرئاسة 1994 بعد أول انتخابات متعددة الأعراق."],
+    ["في أي سنة أُعلنت الجمهورية التركية؟", "1918", "1923", "1938", "1945", 1, "أُعلنت الجمهورية التركية في أكتوبر 1923 بقيادة أتاتورك."],
+    ["ما اسم الاتفاقية التي أسست منظمة التجارة العالمية؟", "اتفاقية مراكش 1994", "معاهدة فرساي", "اتفاقية بريتون وودز", "اتفاقية كيوتو", 0, "اتفاقية مراكش 1994 أنشأت منظمة التجارة العالمية."],
+    ["من صاغ نظرية «فصل السلطات»؟", "مونتسكيو", "روسو", "هوبز", "لوك", 0, "مونتسكيو شرح فصل السلطات في «روح القوانين»."],
+    ["في أي سنة وُقعت معاهدة السلام بين مصر وإسرائيل؟", "1978", "1979", "1980", "1981", 1, "معاهدة السلام المصرية الإسرائيلية وُقعت في مارس 1979."],
+    ["ما اسم أول منظمة أوروبية للتعاون الاقتصادي بعد الحرب العالمية الثانية؟", "المجموعة الاقتصادية الأوروبية", "الناتو", "الأمم المتحدة", "الكومنولث", 0, "المجموعة الاقتصادية الأوروبية تأسست بمعاهدة روما 1957."],
+    ["كم عدد الدول التي وقعت على ميثاق الأمم المتحدة المؤسس عام 1945؟", "26", "51", "60", "75", 1, "51 دولة وقعت الميثاق في سان فرانسيسكو."],
+    ["من هو المفكر الذي كتب «العقد الاجتماعي»؟", "جان جاك روسو", "مونتسكيو", "فولتير", "ديكارت", 0, "روسو نشر «العقد الاجتماعي» عام 1762."],
+    ["في أي سنة بدأت الثورة الفرنسية؟", "1789", "1799", "1776", "1804", 0, "الثورة الفرنسية بدأت باقتحام الباستيل في يوليو 1789."]
+  ],
+  5: [
+    ["في أي سنة تأسست عصبة الأمم؟", "1919", "1920", "1930", "1945", 1, "عصبة الأمم تأسست عام 1920 بعد الحرب العالمية الأولى."],
+    ["ما اسم المؤتمر الذي رسم خريطة أوروبا بعد الحرب العالمية الأولى؟", "مؤتمر فيينا", "مؤتمر باريس للسلام 1919", "مؤتمر يالطا", "مؤتمر بوتسدام", 1, "مؤتمر باريس 1919 أنتج معاهدة فرساي."],
+    ["من هو صاحب نظرية «السيادة» في الفكر السياسي الحديث؟", "جان بودان", "ميكيافيلي", "لوك", "هيغل", 0, "جان بودان صاغ مفهوم السيادة في القرن السادس عشر."],
+    ["في أي سنة وُقع ميثاق الأمم المتحدة؟", "1944", "1945", "1946", "1948", 1, "وُقع الميثاق في يونيو 1945 بسان فرانسيسكو ودخل حيز التنفيذ أكتوبر 1945."],
+    ["ما اسم الخطة الأمريكية لإعادة بناء أوروبا بعد الحرب العالمية الثانية؟", "خطة مارشال", "خطة ترومان", "خطة بريتون وودز", "خطة وارسو", 0, "خطة مارشال قدمت مساعدات اقتصادية لأوروبا بين 1948 و1951."],
+    ["من هو أول رئيس وزراء للهند بعد الاستقلال؟", "جواهر لال نهرو", "غاندي", "محمد علي جناح", "إنديرا غاندي", 0, "نهرو أول رئيس وزراء للهند 1947."],
+    ["ما اسم الاتفاق الذي أنهى حرب فيتنام؟", "اتفاقية باريس 1973", "اتفاقية جنيف 1954", "معاهدة فرساي", "اتفاقية أوسلو", 0, "اتفاقيات باريس 1973 أنهت التدخل الأمريكي في فيتنام."],
+    ["في أي سنة انضمت تركيا إلى حلف الناتو؟", "1949", "1952", "1960", "1980", 1, "تركيا انضمت للناتو عام 1952 مع اليونان."],
+    ["ما اسم المؤتمر الذي قسّم ألمانيا بعد الحرب العالمية الثانية؟", "مؤتمر بوتسدام", "مؤتمر يالطا", "مؤتمر طهران", "مؤتمر فرساي", 0, "مؤتمر بوتسدام 1945 حدد تقسيم ألمانيا وبرلين."],
+    ["من هو منظّر «نهاية التاريخ» المثير للجدل؟", "فرانسيس فوكوياما", "صامويل هنتنغتون", "هنري كيسنجر", "زيغنيو بريجنسكي", 0, "فوكوياما نشر «نهاية التاريخ» عام 1989."],
+    ["في أي سنة أُسست منظمة الأوبك؟", "1955", "1960", "1973", "1980", 1, "أوبك تأسست في بغداد عام 1960."],
+    ["ما اسم المبدأ الذي يمنع التدخل في الشؤون الداخلية للدول في القانون الدولي؟", "مبدأ السيادة", "مبدأ الردع", "مبدأ التوازن", "مبدأ الانعزال", 0, "مبدأ السيادة يمنع التدخل في الشؤون الداخلية للدول."],
+    ["في أي سنة وقعت مصر وبريطانيا اتفاقية جلاء القوات البريطانية؟", "1936", "1954", "1956", "1960", 1, "اتفاقية الجلاء وُقعت في أكتوبر 1954 ونُفذت 1956."],
+    ["ما أقدم دستور وطني مكتوب ما زال ساريًا؟", "دستور الولايات المتحدة 1787", "الدستور الفرنسي 1791", "الماغنا كارتا", "دستور اليونان", 0, "دستور أمريكا 1787 أقدم دستور وطني مكتوب ساري."],
+    ["من هو الأمين العام للأمم المتحدة الذي قُتل في حادث طائرة عام 1961؟", "داغ هامرشولد", "تريغفي لي", "كورت فالدهايم", "بطرس غالي", 0, "داغ هامرشولد توفي في حادث طائرة في روديسيا 1961."]
+  ]
+};
+
+/* ---------- 4) الفن والأفلام والمسلسلات والمشاهير ---------- */
+window.QBANK.art = {
+  1: [
+    ["ما اسم الشخصية الكرتونية التي تعيش في غابة مع أصدقائها وتأكل العسل؟", "ميكي ماوس", "ويني ذا بوه", "سبونج بوب", "توم", 1, "ويني ذا بوه دب يحب العسل ويعيش في الغابة."],
+    ["ما اللون الذي نستخدمه لرسم الشمس عادة؟", "الأزرق", "الأصفر", "الأسود", "البنفسجي", 1, "الشمس تُرسم عادة باللون الأصفر."],
+    ["ما اسم الفيلم الكرتوني الذي فيه أسد صغير يصبح ملكًا؟", "الملك الأسد", "فروزن", "البحث عن نيمو", "توي ستوري", 0, "«الملك الأسد» يحكي قصة سيمبا."],
+    ["أي حيوان يظهر في شخصية «ميكي ماوس»؟", "قط", "فأر", "كلب", "أرنب", 1, "ميكي ماوس فأر كرتوني شهير."],
+    ["ما الأداة التي نرسم بها على الورق؟", "القلم الرصاص", "المقص", "المسطرة فقط", "الملعقة", 0, "القلم الرصاص أداة رسم أساسية."],
+    ["ما اسم الفيلم الذي يعرض مخلوقًا أخضر صغيرًا يعيش في مستنقع؟", "شريك", "سبونج بوب", "نيمو", "سيمبا", 0, "شريك غول أخضر يعيش في مستنقع."],
+    ["كم عدد ألوان الطيف الأساسية التي نتعلمها؟", "ثلاثة", "سبعة", "خمسة", "عشرة", 1, "ألوان الطيف تُعدّ سبعة تقليديًا."],
+    ["ماذا نسمي المكان الذي نشاهد فيه الأفلام؟", "المكتبة", "السينما", "المختبر", "المصنع", 1, "السينما مكان عرض الأفلام."],
+    ["ما اسم الشخصية التي ترتدي عباءة وتطير؟", "سوبرمان", "بينوكيو", "أليس", "طرزان", 0, "سوبرمان بطل خارق يرتدي عباءة ويطير."],
+    ["أي آلة موسيقية لها مفاتيح سوداء وبيضاء؟", "البيانو", "الطبلة", "الناي", "الجيتار", 0, "البيانو لوحة مفاتيح بيضاء وسوداء."],
+    ["ما اسم الفيلم الكرتوني عن سمكة صغيرة تبحث عن أبيها؟", "البحث عن نيمو", "فروزن", "موانا", "كارز", 0, "«البحث عن نيمو» عن سمكة مهرج صغيرة."],
+    ["ماذا نسمي الشخص الذي يمثل في الأفلام؟", "الممثل", "المهندس", "الطبيب", "السائق", 0, "الممثل يؤدي الأدوار في الأعمال الفنية."],
+    ["ما لون زي «إلسا» في فيلم فروزن؟", "أزرق", "أحمر", "أصفر", "أسود", 0, "إلسا ترتدي فستانًا أزرق في فروزن."],
+    ["ما اسم المسلسل الكرتوني عن عائلة صفراء؟", "عائلة سيمبسون", "توم وجيري", "سبونج بوب", "بوكيمون", 0, "عائلة سيمبسون شخصيات صفراء شهيرة."],
+    ["أي أداة نستخدمها لرسم دوائر دقيقة؟", "الفرجار", "الممحاة", "المقص", "الغراء", 0, "الفرجار أداة رسم الدوائر."]
+  ],
+  2: [
+    ["من رسم لوحة الموناليزا؟", "مايكل أنجلو", "ليوناردو دافنشي", "بيكاسو", "رافائيل", 1, "دافنشي رسم الموناليزا في أوائل القرن السادس عشر."],
+    ["من هو مخرج فيلم «تايتانيك» 1997؟", "ستيفن سبيلبرغ", "جيمس كاميرون", "كريستوفر نولان", "مارتن سكورسيزي", 1, "جيمس كاميرون كتب وأخرج تايتانيك."],
+    ["ما اسم بطل سلسلة أفلام «المهمة المستحيلة»؟", "توم كروز", "براد بيت", "ليوناردو دي كابريو", "ويل سميث", 0, "توم كروز يؤدي شخصية إيثان هانت."],
+    ["ما الجائزة الأشهر في السينما العالمية؟", "الأوسكار", "نوبل", "البوكر", "غرامي", 0, "جوائز الأوسكار تمنحها أكاديمية فنون وعلوم الصور المتحركة."],
+    ["من رسم «ليلة النجوم»؟", "فان جوخ", "مونيه", "دالي", "بيكاسو", 0, "فان جوخ رسمها في مصحة سان ريمي عام 1889."],
+    ["ما نوع الفن الذي يعتمد على تشكيل الحجر أو الخشب؟", "النحت", "الرسم", "الموسيقى", "الرقص", 0, "النحت فن تشكيل المواد الصلبة."],
+    ["ما اسم الفيلم الذي يحكي قصة سفينة غرقت عام 1912؟", "تايتانيك", "بينيت", "أفاتار", "غلاكسي", 0, "فيلم تايتانيك يحكي قصة السفينة الشهيرة."],
+    ["من هو ملك البوب؟", "مايكل جاكسون", "إلفيس بريسلي", "برينس", "مادونا", 0, "مايكل جاكسون يُلقب بملك البوب."],
+    ["ما اسم الفيلم الذي يدور حول عالم افتراضي اسمه «باندورا»؟", "أفاتار", "ماتريكس", "إنسبشن", "إنترستيلار", 0, "أفاتار لجيمس كاميرون يدور في عالم باندورا."],
+    ["من مؤلف مسرحية «روميو وجولييت»؟", "شكسبير", "موليير", "تشيخوف", "برنارد شو", 0, "ويليام شكسبير كتب المسرحية في القرن السادس عشر."],
+    ["ما اسم المهرجان السينمائي الأهم في العالم؟", "مهرجان كان", "مهرجان القاهرة", "مهرجان برلين", "مهرجان فينيسيا", 0, "مهرجان كان السينمائي هو الأكثر شهرة عالميًا."],
+    ["من أدى شخصية «جاك» في فيلم تايتانيك؟", "براد بيت", "ليوناردو دي كابريو", "جوني ديب", "مات ديمون", 1, "دي كابريو أدى دور جاك في تايتانيك."],
+    ["ما الآلة الموسيقية التي تُعزف بالكمان؟", "الكمان", "البيانو", "الطبلة", "الترومبيت", 0, "الكمان آلة وترية تُعزف بالقوس."],
+    ["ما اسم الشخصية الخارقة التي ترتدي درعًا حديديًا في مارفل؟", "آيرون مان", "سبايدر مان", "هالك", "ثور", 0, "آيرون مان هو توني ستارك بدرعه الحديدي."],
+    ["ما نوع الفيلم الذي يعتمد على الغناء والرقص؟", "الميوزيكال", "الأكشن", "الرعب", "الوثائقي", 0, "الميوزيكال فيلم غنائي راقص."]
+  ],
+  3: [
+    ["من أخرج فيلم «إنسبشن»؟", "كريستوفر نولان", "ستيفن سبيلبرغ", "ريدلي سكوت", "ديفيد فينشر", 0, "نولان أخرج إنسبشن عام 2010."],
+    ["من رسم سقف كنيسة سيستينا؟", "مايكل أنجلو", "ليوناردو دافنشي", "رافائيل", "بوتيتشيلي", 0, "مايكل أنجلو رسم سقف السيستينا بين 1508 و1512."],
+    ["ما أول فيلم رسوم متحركة طويل من إنتاج ديزني؟", "سنو وايت", "بينوكيو", "سندريلا", "بامبي", 0, "«سنو وايت والأقزام السبعة» صدر عام 1937."],
+    ["من هو مخرج ثلاثية «الأب الروحي»؟", "فرانسيس فورد كوبولا", "مارتن سكورسيزي", "سكورسيزي", "بريان دي بالما", 0, "كوبولا أخرج الأب الروحي 1972 و1974 و1990."],
+    ["ما اسم اللوحة التي تصور امرأة مبتسمة غامضة؟", "الموناليزا", "ليلة النجوم", "الصرخة", "فتاة اللؤلؤة", 0, "الموناليزا محفوظة في متحف اللوفر."],
+    ["من أدى شخصية «فورست غامب»؟", "توم هانكس", "توم كروز", "روبن ويليامز", "كيفن كوستنر", 0, "توم هانكس أدى الدور وفاز بأوسكار أفضل ممثل 1995."],
+    ["ما نوع الفن الياباني الذي يعتمد على طي الورق؟", "الأوريغامي", "الأيكيبانا", "الكاليغرافي", "الأنمي", 0, "الأوريغامي فن طي الورق الياباني."],
+    ["من هو مؤلف رواية «الأمير الصغير»؟", "أنطوان دو سانت إكزوبيري", "فيكتور هوجو", "جول فيرن", "ألبير كامو", 0, "الرواية صدرت 1943 وهي من أشهر كتب الأطفال."],
+    ["ما اسم المسلسل الشهير عن عائلة مافيا إيطالية أمريكية؟", "الأب الروحي", "صائدو الجوائز", "بريكنغ باد", "فريندز", 0, "الأب الروحي عمل سينمائي عن عائلة كورليوني."],
+    ["من غنى أغنية «Thriller»؟", "مايكل جاكسون", "برينس", "ستيفي وندر", "ليونيل ريتشي", 0, "أغنية Thriller صدرت 1982 لمايكل جاكسون."],
+    ["ما اسم المتحف الذي يضم الموناليزا؟", "اللوفر", "المتحف البريطاني", "المتروبوليتان", "متحف برلين", 0, "الموناليزا في متحف اللوفر بباريس."],
+    ["من أخرج فيلم «شندلرز ليست»؟", "ستيفن سبيلبرغ", "رومان بولانسكي", "كوبولا", "سكورسيزي", 0, "سبيلبرغ أخرجه عام 1993 وفاز بأوسكار أفضل مخرج."],
+    ["ما اسم الفنان الإسباني صاحب «غرنيكا»؟", "بابلو بيكاسو", "سلفادور دالي", "خوان ميرو", "غويا", 0, "بيكاسو رسم غرنيكا عام 1937."],
+    ["ما اسم الجائزة الموسيقية الأمريكية الشهيرة؟", "غرامي", "أوسكار", "توني", "إيمي", 0, "جوائز غرامي تمنحها الأكاديمية الوطنية لتسجيل الفنون والعلوم."],
+    ["من هو مخرج سلسلة أفلام «حرب النجوم» الأصلية؟", "جورج لوكاس", "ستيفن سبيلبرغ", "ريدلي سكوت", "جيمس كاميرون", 0, "لوكاس كتب وأخرج أول ثلاثة أفلام من السلسلة."]
+  ],
+  4: [
+    ["من رسم لوحة «الصرخة»؟", "إدفارد مونك", "غوغان", "سيزان", "كليمت", 0, "الصرخة رسمها النرويجي إدفارد مونك عام 1893."],
+    ["ما أول فيلم ناطق في تاريخ السينما؟", "مغني الجاز", "المخبر", "ذهب مع الريح", "سيتي لايتس", 0, "«مغني الجاز» صدر 1927 وكان أول فيلم ناطق."],
+    ["من مؤلف رواية «مئة عام من العزلة»؟", "غابرييل غارسيا ماركيز", "بورخيس", "كورتاثار", "ياسوناري كاواباتا", 0, "ماركيز نشر الرواية 1967 وحصل على نوبل 1982."],
+    ["من أدى شخصية «الجوكر» في فيلم «فارس الظلام» 2008؟", "هيث ليدجر", "خواكين فينيكس", "جاك نيكلسون", "جاريد ليتو", 0, "هيث ليدجر فاز بأوسكار بعد وفاته عن الدور."],
+    ["ما اسم الحركة الفنية التي قادها أندريه بريتون؟", "السريالية", "التكعيبية", "التعبيرية", "الانطباعية", 0, "بريتون أصدر بيان السريالية عام 1924."],
+    ["من هو مخرج فيلم «سايكو» 1960؟", "ألفريد هيتشكوك", "أورسون ويلز", "بيلي وايلدر", "جون فورد", 0, "هيتشكوك أخرج سايكو وأسس أسلوب الإثارة النفسية."],
+    ["من أخرج ثلاثية «سيد الخواتم»؟", "بيتر جاكسون", "كريستوفر نولان", "جورج لوكاس", "ريدلي سكوت", 0, "بيتر جاكسون أخرج الثلاثية بين 2001 و2003."],
+    ["من هو مؤلف موسيقى «السيمفونية التاسعة»؟", "بيتهوفن", "موتسارت", "باخ", "شوبان", 0, "بيتهوفن أكمل سيمفونيته التاسعة عام 1824."],
+    ["ما اسم اللوحة الشهيرة لسلفادور دالي التي تصور ساعات ذائبة؟", "إصرار الذاكرة", "الصرخة", "غرنيكا", "حديقة المتعة الأرضية", 0, "«إصرار الذاكرة» رسمها دالي عام 1931."],
+    ["من أدى شخصية «نيل أرمسترونغ» في فيلم First Man؟", "رايان غوسلينغ", "مات ديمون", "برادلي كوبر", "توم هاردي", 0, "غوسلينغ أدى الدور في فيلم 2018."],
+    ["ما اسم الأوبرا التي كتبها بيزيه عن امرأة إسبانية؟", "كارمن", "لا ترافياتا", "عايدة", "توسكا", 0, "كارمن للمؤلف جورج بيزيه عُرضت 1875."],
+    ["من أخرج فيلم «2001: أوديسة الفضاء»؟", "ستانلي كوبريك", "ريدلي سكوت", "لوكاس", "سبيلبرغ", 0, "كوبريك أخرجه عام 1968."],
+    ["في أي سنة انضمت مصر إلى عصبة الأمم؟", "1923", "1937", "1945", "1952", 1, "انضمت مصر لعصبة الأمم عام 1937 بعد معاهدة 1936."],
+    ["من هو مؤلف رواية «دون كيخوته»؟", "ميغيل دي ثيربانتس", "لوبي دي فيغا", "غارسيا لوركا", "بيرالتو", 0, "ثيربانتس نشر الرواية في جزأين 1605 و1615."],
+    ["ما اسم الفيلم المصري الذي أخرجه يوسف شاهين عن الإسكندرية؟", "إسكندرية ليه", "باب الحديد", "الأرض", "الفتوة", 0, "«إسكندرية ليه» 1979 من أشهر أفلام شاهين."]
+  ],
+  5: [
+    ["من هو الفنان الذي قطع أذنه؟", "فان جوخ", "غوغا", "مونيه", "مانيه", 0, "فان جوخ عانى أزمة نفسية عام 1888 وقطع جزءًا من أذنه."],
+    ["ما اسم أول فيلم روائي طويل في تاريخ السينما المصرية؟", "ليلى", "باب الحديد", "زينب", "العزيمة", 0, "فيلم «ليلى» 1927 أول فيلم روائي مصري طويل."],
+    ["من أخرج فيلم «المواطن كين»؟", "أورسون ويلز", "هيتشكوك", "فورد", "كابرا", 0, "ويلز أخرجه عام 1941 وهو من أشهر أفلام التاريخ."],
+    ["ما اسم المدرسة الفنية التي أسسها كلود مونيه وأصدقاؤه؟", "الانطباعية", "التكعيبية", "الوحشية", "الرمزية", 0, "الانطباعية بدأت بمعرض 1874 في باريس."],
+    ["من هو مؤلف «الأخوة كارامازوف»؟", "دوستويفسكي", "تولستوي", "تورغينيف", "غوركي", 0, "دوستويفسكي أكمل الرواية عام 1880."],
+    ["ما اسم الفيلم الياباني الذي أخرجه أكيرا كوروساوا عن قرية محاصرة باللصوص؟", "الساموراي السبعة", "راشومون", "إيكيرو", "يوجيمبو", 0, "«الساموراي السبعة» صدر 1954 وأثر في سينما العالم."],
+    ["من هو الملحن الذي كتب «الفتاة الجميلة» و«بورغي وبيس»؟", "جورج غيرشوين", "كول بورتر", "إيرفينغ برلين", "ريتشارد رودجرز", 0, "غيرشوين جمع بين الجاز والموسيقى الكلاسيكية."],
+    ["ما اسم التقنية السينمائية التي تعرض الصور بعمق مجسم؟", "التصوير ثلاثي الأبعاد", "المونتاج", "الدبلجة", "الرافعة", 0, "التصوير ثلاثي الأبعاد يعطي إحساس العمق."],
+    ["من رسم «فتاة ذات قرط لؤلؤي»؟", "يوهانس فيرمير", "رامبرانت", "روبنز", "فان دايك", 0, "فيرمير رسمها نحو 1665 وهي في متحف لاهاي."],
+    ["ما اسم أول مسلسل تلفزيوني مصري طويل ناجح في رمضان؟", "ليالي الحلمية", "باب الحارة", "الحفرة", "الاختيار", 0, "ليالي الحلمية عُرضت من 1987 وحققت نجاحًا كبيرًا."],
+    ["من هو مؤلف أوبرا «عايدة»؟", "فيردي", "بوتشيني", "فاغنر", "موتسارت", 0, "فيردي كتب عايدة لمناسبة افتتاح قناة السويس 1871."],
+    ["ما اسم الفيلم الذي فاز بأول أوسكار لأفضل فيلم عام 1929؟", "الأجنحة", "الشروق", "الصفقة", "العالم الكبير", 0, "«الأجنحة» فاز بأول جائزة أوسكار لأفضل فيلم."],
+    ["من هو مخرج «بابل» و«بيردمان»؟", "أليخاندرو غونزاليس إيناريتو", "ألفونسو كوارون", "غييرمو ديل تورو", "بيدرو ألمودوفار", 0, "إيناريتو أخرج الفيلمين وفاز بأوسكارات متتالية."],
+    ["ما اسم أقدم متحف في العالم؟", "متحف الكابيتولين", "اللوفر", "المتحف البريطاني", "الأرميتاج", 0, "متاحف الكابيتولين في روما أُسست 1471."],
+    ["من هو صاحب لوحة «حديقة المتعة الأرضية»؟", "هيرونيموس بوش", "بريوغل", "دورر", "إل غريكو", 0, "بوش رسمها نحو 1490 وهي من أشهر لوحات عصر النهضة الشمالية."]
+  ]
+};
+/* questions.js — جزء 3: المعلومات الدينية الإسلامية + العلوم والتكنولوجيا */
+window.QBANK = window.QBANK || {};
+
+/* ---------- 5) المعلومات الدينية الإسلامية ---------- */
+window.QBANK.rel = {
+  1: [
+    ["كم عدد أركان الإسلام؟", "ثلاثة", "أربعة", "خمسة", "ستة", 2, "أركان الإسلام خمسة: الشهادتان والصلاة والزكاة والصوم والحج."],
+    ["كم عدد الصلوات المفروضة في اليوم؟", "ثلاث", "أربع", "خمس", "ست", 2, "الصلوات المفروضة خمس: الفجر والظهر والعصر والمغرب والعشاء."],
+    ["في أي شهر يصوم المسلمون؟", "شعبان", "رمضان", "محرم", "رجب", 1, "صيام رمضان فرض على المسلمين."],
+    ["ما اسم كتاب المسلمين المقدس؟", "التوراة", "الإنجيل", "القرآن الكريم", "الزبور", 2, "القرآن الكريم هو كتاب الإسلام."],
+    ["ما أول سورة في القرآن الكريم؟", "البقرة", "الفاتحة", "الناس", "يس", 1, "سورة الفاتحة أول سور القرآن."],
+    ["إلى أي مدينة يتوجه المسلمون في صلاتهم؟", "القدس", "مكة المكرمة", "المدينة المنورة", "القاهرة", 1, "المسلمون يتوجهون إلى الكعبة في مكة."],
+    ["كم عدد أيام شهر رمضان تقريبًا؟", "20 يومًا", "29 أو 30 يومًا", "31 يومًا", "40 يومًا", 1, "شهر رمضان القمري 29 أو 30 يومًا."],
+    ["من رفع قواعد الكعبة مع ابنه إسماعيل؟", "موسى", "إبراهيم", "عيسى", "نوح", 1, "إبراهيم وإسماعيل رفعا قواعد البيت الحرام."],
+    ["ماذا نقول قبل الأكل؟", "الحمد لله", "بسم الله", "الله أكبر", "لا إله إلا الله", 1, "نقول «بسم الله» قبل الأكل."],
+    ["ما اسم عيد المسلمين بعد رمضان؟", "عيد الأضحى", "عيد الفطر", "المولد", "الإسراء", 1, "عيد الفطر يأتي بعد صيام رمضان."],
+    ["في أي مدينة يوجد المسجد النبوي؟", "مكة", "المدينة المنورة", "القدس", "الطائف", 1, "المسجد النبوي في المدينة المنورة."],
+    ["ما اسم الكتاب الذي نزل على النبي موسى؟", "الإنجيل", "التوراة", "القرآن", "الزبور", 1, "التوراة نزلت على موسى عليه السلام."],
+    ["كم مرة نطوف حول الكعبة في الحج؟", "ثلاث", "خمس", "سبع", "عشر", 2, "الطواف سبعة أشواط حول الكعبة."],
+    ["ماذا نسمي صلاة الليل في رمضان؟", "التراويح", "الضحى", "الاستسقاء", "الكسوف", 0, "صلاة التراويح تُصلى جماعة في رمضان."],
+    ["ما اسم الشهر الذي يُحج فيه المسلمون؟", "رمضان", "ذو الحجة", "محرم", "شوال", 1, "الحج في شهر ذي الحجة."]
+  ],
+  2: [
+    ["كم عدد سور القرآن الكريم؟", "100", "110", "114", "120", 2, "القرآن 114 سورة."],
+    ["كم عدد أركان الإيمان؟", "خمسة", "ستة", "سبعة", "أربعة", 1, "أركان الإيمان ستة تبدأ بالإيمان بالله وتنتهي بالقدر."],
+    ["ما أطول سورة في القرآن الكريم؟", "آل عمران", "البقرة", "النساء", "المائدة", 1, "سورة البقرة أطول سور القرآن بـ286 آية."],
+    ["ما أقصر سورة في القرآن الكريم؟", "الإخلاص", "الكوثر", "العصر", "الفلق", 1, "سورة الكوثر أقصر السور بثلاث آيات."],
+    ["في أي ليلة أُنزل القرآن؟", "ليلة القدر", "ليلة الإسراء", "ليلة النصف من شعبان", "ليلة الجمعة", 0, "القرآن أُنزل في ليلة القدر من شهر رمضان."],
+    ["ما اسم أول مسجد بُني في الإسلام؟", "المسجد الحرام", "مسجد قباء", "المسجد النبوي", "المسجد الأقصى", 1, "مسجد قباء أول مسجد أسسه النبي في المدينة."],
+    ["كم عدد ركعات صلاة الفجر؟", "ركعتان", "ثلاث", "أربع", "خمس", 0, "صلاة الفجر ركعتان فرضًا."],
+    ["ما اسم الهجرة النبوية إلى المدينة؟", "الهجرة", "الإسراء", "المعراج", "الفتح", 0, "الهجرة من مكة إلى المدينة كانت عام 622م."],
+    ["ما أول ما نزل من القرآن الكريم؟", "سورة الفاتحة", "سورة العلق", "سورة البقرة", "سورة الناس", 1, "أول ما نزل «اقرأ باسم ربك الذي خلق» من سورة العلق."],
+    ["في أي شهر وقعت غزوة بدر؟", "رمضان", "شوال", "ذو الحجة", "محرم", 0, "غزوة بدر وقعت في رمضان من السنة الثانية للهجرة."],
+    ["ما اسم الحج الذي يُؤدى مرة واحدة في العمر؟", "العمرة", "حج التمتع", "حج الإسلام", "الحج الأكبر", 2, "الحج المفروض مرة في العمر على القادر."],
+    ["كم عدد ركعات صلاة المغرب؟", "ركعتان", "ثلاث", "أربع", "خمس", 1, "صلاة المغرب ثلاث ركعات."],
+    ["ما اسم المدينة التي هاجر إليها النبي ﷺ؟", "الطائف", "المدينة المنورة", "اليمن", "الشام", 1, "هاجر النبي إلى يثرب التي أصبحت المدينة المنورة."],
+    ["ما اسم الكتاب الذي نزل على عيسى عليه السلام؟", "التوراة", "الإنجيل", "الزبور", "الصحف", 1, "الإنجيل نزل على عيسى عليه السلام."],
+    ["كم عدد أشهر السنة الهجرية؟", "عشرة", "اثنا عشر", "ثلاثة عشر", "أحد عشر", 1, "السنة الهجرية 12 شهرًا قمريًا."]
+  ],
+  3: [
+    ["كم سنة استمرت الدعوة في مكة قبل الهجرة؟", "10 سنوات", "13 سنة", "15 سنة", "20 سنة", 1, "استمرت الدعوة في مكة نحو 13 سنة."],
+    ["ما اسم أول خليفة للمسلمين بعد النبي ﷺ؟", "عمر بن الخطاب", "أبو بكر الصديق", "عثمان بن عفان", "علي بن أبي طالب", 1, "أبو بكر الصديق أول الخلفاء الراشدين."],
+    ["في أي سنة هجرية فُتحت مكة؟", "السنة السادسة", "السنة الثامنة", "السنة العاشرة", "السنة الثانية", 1, "فُتحت مكة في رمضان من السنة الثامنة للهجرة."],
+    ["كم عدد الخلفاء الراشدين؟", "ثلاثة", "أربعة", "خمسة", "ستة", 1, "أبو بكر وعمر وعثمان وعلي رضي الله عنهم."],
+    ["من هي أول زوجات النبي ﷺ؟", "عائشة", "خديجة", "حفصة", "زينب", 1, "خديجة بنت خويلد أول زوجات النبي."],
+    ["ما اسم المسجد الذي تحولت فيه القبلة من بيت المقدس إلى الكعبة؟", "المسجد الأقصى", "المسجد النبوي", "المسجد الحرام", "مسجد القبلتين", 3, "مسجد القبلتين سُمي بذلك لتحول القبلة فيه."],
+    ["ما عدد آيات سورة الكهف؟", "99", "110", "120", "75", 1, "سورة الكهف 110 آيات."],
+    ["ما اسم الغزوة التي انتصر فيها المسلمون على قريش بعد أحد؟", "غزوة الخندق", "غزوة بدر", "غزوة حنين", "غزوة خيبر", 0, "غزوة الخندق (الأحزاب) في السنة الخامسة للهجرة."],
+    ["من هو أول من جمع القرآن في مصحف واحد؟", "أبو بكر", "عثمان بن عفان", "عمر", "علي", 0, "أبو بكر أمر زيد بن ثابت بجمع القرآن."],
+    ["ما اسم صلاة الجمعة من حيث الحكم؟", "سنة", "فرض عين على الرجال", "نافلة", "مكروهة", 1, "صلاة الجمعة فرض على الرجال المسلمين المقيمين."],
+    ["كم عدد ركعات صلاة العشاء؟", "ركعتان", "ثلاث", "أربع", "خمس", 2, "صلاة العشاء أربع ركعات فرضًا."],
+    ["ما اسم المدينة التي فيها قبر النبي ﷺ؟", "مكة", "المدينة المنورة", "القدس", "الطائف", 1, "قبر النبي ﷺ في المسجد النبوي بالمدينة المنورة."],
+    ["في أي سنة هجرية وقعت غزوة أحد؟", "الثانية", "الثالثة", "الخامسة", "السابعة", 1, "غزوة أحد في السنة الثالثة للهجرة."],
+    ["ما اسم أم النبي ﷺ؟", "حليمة", "آمنة بنت وهب", "خديجة", "فاطمة", 1, "آمنة بنت وهب أم النبي ﷺ."],
+    ["ما عدد التكبيرات في صلاة الجنازة؟", "ثلاث", "أربع", "خمس", "ست", 1, "صلاة الجنازة أربع تكبيرات."]
+  ],
+  4: [
+    ["ما اسم الصلاة التي تُصلى عند كسوف الشمس؟", "صلاة الكسوف", "صلاة الاستسقاء", "صلاة الجنازة", "صلاة الضحى", 0, "صلاة الكسوف تُصلى عند كسوف الشمس أو خسوف القمر."],
+    ["ما اسم الإمام صاحب «الموطأ»؟", "مالك بن أنس", "الشافعي", "أبو حنيفة", "أحمد بن حنبل", 0, "الإمام مالك ألف الموطأ في المدينة."],
+    ["كم عدد المذاهب الفقهية السنية المشهورة؟", "ثلاثة", "أربعة", "خمسة", "ستة", 1, "الحنفي والمالكي والشافعي والحنبلي."],
+    ["ما اسم أول غزوة في الإسلام؟", "بدر", "أحد", "الخندق", "خيبر", 0, "غزوة بدر الكبرى في السنة الثانية للهجرة."],
+    ["من هو الصحابي الذي لُقب بـ«سيف الله المسلول»؟", "خالد بن الوليد", "عمر", "سعد بن أبي وقاص", "أبو عبيدة", 0, "خالد بن الوليد قاد معارك حاسمة في الفتوحات."],
+    ["ما اسم المعركة التي انتصر فيها المسلمون على المغول؟", "عين جالوت", "حطين", "اليرموك", "القادسية", 0, "عين جالوت 1260م أوقفت تقدم المغول."],
+    ["في أي سنة هجرية وقعت معركة حطين؟", "583", "656", "700", "500", 0, "معركة حطين وقعت عام 583هـ الموافق 1187م."],
+    ["من هو مؤلف «إحياء علوم الدين»؟", "الغزالي", "ابن رشد", "ابن سينا", "الفارابي", 0, "أبو حامد الغزالي ألف الإحياء في القرن الخامس الهجري."],
+    ["ما اسم العلم الذي يبحث في أصول الفقه؟", "أصول الفقه", "النحو", "البلاغة", "العقيدة", 0, "أصول الفقه يبحث في قواعد استنباط الأحكام."],
+    ["كم عدد ركعات صلاة الضحى أقلًا؟", "ركعة", "ركعتان", "أربع", "ست", 1, "أقل صلاة الضحى ركعتان."],
+    ["ما اسم أول مسجد في مصر؟", "مسجد عمرو بن العاص", "الأزهر", "ابن طولون", "السلطان حسن", 0, "مسجد عمرو بن العاص بالفسطاط أول مسجد في مصر وأفريقيا."],
+    ["من هو الصحابي الذي جمع القرآن في مصاحف موحدة؟", "عثمان بن عفان", "أبو بكر", "عمر", "زيد بن ثابت", 0, "عثمان بن عفان وحّد المصاحف في عهده."],
+    ["ما اسم كتاب صحيح البخاري مؤلفه؟", "محمد بن إسماعيل البخاري", "مسلم", "النسائي", "أبو داود", 0, "البخاري جمع صحيحه في القرن الثالث الهجري."],
+    ["في أي سنة هجرية كانت فتح القسطنطينية؟", "857", "750", "900", "1000", 0, "فتح القسطنطينية على يد محمد الفاتح عام 857هـ الموافق 1453م."],
+    ["ما عدد أشواط السعي بين الصفا والمروة؟", "خمسة", "سبعة", "ثلاثة", "تسعة", 1, "السعي سبعة أشواط بين الصفا والمروة."]
+  ],
+  5: [
+    ["في أي سنة هجرية وقعت معركة اليرموك؟", "15", "20", "13", "30", 0, "معركة اليرموك عام 15هـ في خلافة عمر بن الخطاب."],
+    ["من هو مؤسس علم النحو؟", "أبو الأسود الدؤلي", "سيبويه", "الخليل بن أحمد", "الكسائي", 0, "أبو الأسود الدؤلي أول من وضع النقط في المصحف وأسس النحو."],
+    ["ما اسم أول من وضع علم العروض؟", "الخليل بن أحمد الفراهيدي", "سيبويه", "الجاحظ", "ابن جني", 0, "الفراهيدي وضع علم العروض وأوزان الشعر."],
+    ["في أي سنة هجرية وقعت معركة القادسية؟", "15", "21", "30", "12", 0, "القادسية عام 15هـ في عهد عمر بن الخطاب."],
+    ["من هو مؤلف «تاريخ الرسل والملوك»؟", "الطبري", "ابن كثير", "ابن الأثير", "المسعودي", 0, "محمد بن جرير الطبري ألف التاريخ الكبير في القرن الثالث الهجري."],
+    ["ما اسم المدرسة الفقهية التي أسسها الإمام أحمد بن حنبل؟", "الحنبلية", "الشافعية", "المالكية", "الحنفية", 0, "المذهب الحنبلي نسبة للإمام أحمد."],
+    ["في أي سنة هجرية وقعت معركة الزلاقة؟", "479", "500", "600", "400", 0, "الزلاقة عام 479هـ الموافق 1086م في الأندلس."],
+    ["ما اسم أول من ترجم الفلسفة اليونانية إلى العربية في العصر العباسي؟", "حنين بن إسحاق", "ابن سينا", "الفارابي", "الكندي", 0, "حنين بن إسحاق رئيس بيت الحكمة ترجم أعمالًا طبية وفلسفية."],
+    ["من هو صاحب «الرسالة» في أصول الفقه؟", "الشافعي", "أبو حنيفة", "مالك", "أحمد", 0, "الإمام الشافعي كتب «الرسالة» وهو أول تدوين لأصول الفقه."],
+    ["في أي سنة هجرية وقعت معركة بلاط الشهداء؟", "114", "100", "150", "90", 0, "بلاط الشهداء عام 114هـ الموافق 732م في فرنسا."],
+    ["من هو مؤسس علم الاجتماع في الفكر الإسلامي؟", "ابن خلدون", "ابن رشد", "الفارابي", "ابن حزم", 0, "ابن خلدون في مقدمته أسس علم العمران البشري."],
+    ["ما اسم أول مصحف موحد أرسل إلى الأمصار؟", "المصحف العثماني", "المصحف الأموي", "المصحف العباسي", "مصحف المدينة", 0, "المصاحف التي نسخها عثمان بن عفان سُميت المصاحف العثمانية."],
+    ["في أي سنة هجرية سقطت غرناطة؟", "897", "800", "950", "1000", 0, "سقطت غرناطة عام 897هـ الموافق 1492م."],
+    ["من هو مؤلف «الجامع الصحيح» المعروف بصحيح مسلم؟", "مسلم بن الحجاج", "البخاري", "الترمذي", "ابن ماجه", 0, "مسلم بن الحجاج النيسابوري صاحب الصحيح."],
+    ["ما اسم العلم الذي يبحث في قراءات القرآن؟", "علم القراءات", "علم التفسير", "علم الحديث", "علم الكلام", 0, "علم القراءات يدرس أوجه الأداء والروايات."]
+  ]
+};
+
+/* ---------- 6) العلوم والتكنولوجيا والذكاء ---------- */
+window.QBANK.sci = {
+  1: [
+    ["ما اسم الكوكب الذي نعيش عليه؟", "المريخ", "الأرض", "عطارد", "زحل", 1, "الأرض هي الكوكب الوحيد المعروف بوجود الحياة عليه."],
+    ["ما الغاز الذي نحتاجه للتنفس؟", "النيتروجين", "الأكسجين", "الهيدروجين", "الهيليوم", 1, "نستنشق الأكسجين لحرق الغذاء في أجسامنا."],
+    ["كم عدد ألوان قوس قزح؟", "ثلاثة", "خمسة", "سبعة", "عشرة", 2, "يُعدّ قوس قزح بسبعة ألوان تقليديًا."],
+    ["ما الشيء الذي يتحول من سائل إلى صلب عند التجميد؟", "الماء", "الزيت", "الهواء", "الملح", 0, "الماء يتجمد عند صفر مئوية."],
+    ["أي حاسة نستخدم بها العين؟", "السمع", "البصر", "الشم", "اللمس", 1, "العين عضو حاسة البصر."],
+    ["ما اسم الجهاز الذي يظهر به صورة على الشاشة؟", "التلفاز", "المكواة", "الخلاط", "المدفأة", 0, "التلفاز جهاز لعرض الصور والصوت."],
+    ["ما الحيوان الذي يطير ويضع بيضًا؟", "الخفاش", "الطائر", "الكلب", "السمكة", 1, "الطيور تطير وتضع بيضًا."],
+    ["ما اسم الجزء الذي يضخ الدم في الجسم؟", "القلب", "المعدة", "الرئة", "الدماغ", 0, "القلب يضخ الدم في كل الجسم."],
+    ["ما الوحدة التي نقيس بها الطول؟", "المتر", "الكيلو", "اللتر", "الساعة", 0, "المتر وحدة قياس الطول."],
+    ["ماذا يحدث للماء عند غليه؟", "يتجمد", "يتبخر", "يتحول لملح", "يصبح صلبًا", 1, "الماء يتحول لبخار عند 100 درجة مئوية."],
+    ["أي حيوان يعيش في الماء وله خياشيم؟", "السمكة", "القط", "الحصان", "العصفور", 0, "الأسماك تتنفس بالخياشيم."],
+    ["ما الشيء الذي يجذب الأشياء الحديدية؟", "المغناطيس", "الخشب", "الزجاج", "الورق", 0, "المغناطيس يجذب الحديد."],
+    ["ما اسم الجهاز الذي نستخدمه للكتابة على الحاسوب؟", "لوحة المفاتيح", "الطابعة", "السماعة", "الشاشة", 0, "لوحة المفاتيح أداة الإدخال الأساسية."],
+    ["أين نجد الماء في الطبيعة؟", "الأنهار والبحار فقط", "في كل مكان تقريبًا", "في الصحراء فقط", "في الفضاء", 1, "الماء موجود في الأنهار والبحار والهواء والجوف."],
+    ["ما اسم الكوكب الذي له حلقات شهيرة؟", "زحل", "المريخ", "عطارد", "الزهرة", 0, "زحل أشهر كوكب بحلقات واضحة."]
+  ],
+  2: [
+    ["ما العنصر الكيميائي الذي رمزه O؟", "الذهب", "الأكسجين", "الحديد", "الكربون", 1, "O رمز الأكسجين من Oxygen."],
+    ["كم عدد كواكب المجموعة الشمسية؟", "سبعة", "ثمانية", "تسعة", "عشرة", 1, "أُعيد تصنيف بلوتو فأصبحت الكواكب ثمانية."],
+    ["ما وحدة قياس الطاقة؟", "النيوتن", "الجول", "الواط", "الأمبير", 1, "الجول وحدة الطاقة في النظام الدولي."],
+    ["ما الجزء المسؤول عن التفكير في الجسم؟", "القلب", "الدماغ", "الكبد", "الرئة", 1, "الدماغ مركز الجهاز العصبي والتفكير."],
+    ["ما سرعة الضوء تقريبًا في الفراغ؟", "300 ألف كم/ث", "1000 كم/ث", "30 كم/ث", "3 ملايين كم/ث", 0, "الضوء يقطع نحو 300,000 كم في الثانية."],
+    ["ما الغاز الذي تمتصه النباتات في التمثيل الضوئي؟", "الأكسجين", "ثاني أكسيد الكربون", "النيتروجين", "الميثان", 1, "النباتات تأخذ ثاني أكسيد الكربون وتطلق الأكسجين."],
+    ["من صاحب نظرية الجاذبية الشهيرة؟", "أينشتاين", "نيوتن", "غاليليو", "كبلر", 1, "نيوتن صاغ قانون الجذب العام."],
+    ["ما أكبر عضو في جسم الإنسان؟", "الجلد", "الكبد", "الرئة", "القلب", 0, "الجلد أكبر عضو ويغطي كل الجسم."],
+    ["ما الهرمون الذي ينظم مستوى السكر في الدم؟", "الأنسولين", "الأدرينالين", "الثيروكسين", "التستوستيرون", 0, "الأنسولين يخفض سكر الدم وينتجه البنكرياس."],
+    ["ما الوحدة الأساسية لبناء الكائنات الحية؟", "الخلية", "الذرة", "النسيج", "العضو", 0, "الخلية أصغر وحدة حية في الكائن."],
+    ["ما اسم الشبكة التي تربط الحواسيب عالميًا؟", "الإنترنت", "البلوتوث", "الواي فاي", "الكابل", 0, "الإنترنت شبكة عالمية تربط ملايين الأجهزة."],
+    ["كم عدد أسنان الإنسان البالغ؟", "28", "30", "32", "36", 2, "البالغ لديه 32 سنًا بما فيها ضروس العقل."],
+    ["ما الغاز الذي نستخدمه في إطفاء الحرائق أحيانًا؟", "الأكسجين", "ثاني أكسيد الكربون", "الهيدروجين", "الميثان", 1, "ثاني أكسيد الكربون يخنق النار لعدم دعمه الاحتراق."],
+    ["ما وحدة قياس شدة الصوت؟", "الديسيبل", "الهرتز", "الواط", "اللوكس", 0, "الديسيبل وحدة قياس شدة الصوت."],
+    ["ما اسم أعلى تصنيف للكائنات الحية؟", "المملكة", "النوع", "الجنس", "الفصيلة", 0, "المملكة أعلى تصنيف في التصنيف التقليدي."]
+  ],
+  3: [
+    ["ما وحدة قياس المقاومة الكهربائية؟", "الأوم", "الفولت", "الأمبير", "الواط", 0, "الأوم وحدة المقاومة."],
+    ["من صاحب النظرية النسبية؟", "نيوتن", "أينشتاين", "بور", "بلانك", 1, "أينشتاين نشر النسبية الخاصة 1905 والعامة 1915."],
+    ["ما العنصر الأكثر وفرة في الغلاف الجوي للأرض؟", "الأكسجين", "النيتروجين", "الأرجون", "ثاني أكسيد الكربون", 1, "النيتروجين نحو 78% من الهواء."],
+    ["ما عدد كروموسومات الإنسان؟", "23", "44", "46", "48", 2, "الإنسان لديه 46 كروموسومًا (23 زوجًا)."],
+    ["ما اسم العملية التي تصنع بها النباتات غذاءها؟", "التنفس", "التمثيل الضوئي", "النتح", "الهضم", 1, "التمثيل الضوئي يحول الضوء إلى طاقة كيميائية."],
+    ["ما أسرع شيء في الكون؟", "الصوت", "الضوء", "الرياح", "الصواريخ", 1, "الضوء أسرع شيء معروف بحد سرعة 299,792 كم/ث."],
+    ["ما الكوكب الأكبر في المجموعة الشمسية؟", "زحل", "المشتري", "نبتون", "أورانوس", 1, "المشتري أكبر الكواكب حجمًا وكتلة."],
+    ["من اكتشف البنسلين؟", "فليمنغ", "باستير", "كوخ", "سانجر", 0, "ألكسندر فليمنغ اكتشف البنسلين عام 1928."],
+    ["ما وحدة قياس التردد؟", "الهرتز", "الديسيبل", "الأوم", "الجول", 0, "الهرتز يعني دورة واحدة في الثانية."],
+    ["ما اسم الجهاز الذي يحول الطاقة الميكانيكية لكهربائية؟", "المولد", "المحرك", "المحول", "البطارية", 0, "المولد الكهربائي يحول الحركة إلى كهرباء."],
+    ["ما أشهر وحدة لتخزين البيانات الرقمية الكبيرة؟", "البت", "البايت", "الجيجابايت", "الميغاهرتز", 2, "الجيجابايت = 1024 ميغابايت."],
+    ["ما الغاز الذي تحتاجه عملية الاحتراق؟", "النيتروجين", "الأكسجين", "الهيليوم", "النيون", 1, "الاحتراق يحتاج أكسجين ليحدث."],
+    ["ما اسم العالم الذي وضع جدول العناصر الدوري؟", "مندليف", "دالتون", "لافوازييه", "رذرفورد", 0, "مندليف نشر جدوله الدوري عام 1869."],
+    ["ما الجزء المسؤول عن تنقية الدم في الجسم؟", "الكبد", "الكلية", "القلب", "الطحال", 1, "الكلى تنقي الدم وتنتج البول."],
+    ["ما اسم ظاهرة انحناء الضوء عند انتقاله بين وسطين؟", "الانكسار", "الانعكاس", "التشتت", "الامتصاص", 0, "الانكسار تغير اتجاه الضوء عند تغير الوسط."]
+  ],
+  4: [
+    ["ما الجسيم الأساسي سالب الشحنة في الذرة؟", "البروتون", "الإلكترون", "النيوترون", "الكوارك", 1, "الإلكترون سالب الشحنة ويدور حول النواة."],
+    ["ما مبدأ هايزنبرغ الشهير؟", "عدم اليقين", "النسبية", "الجاذبية", "الترموديناميكا", 0, "مبدأ عدم اليقين يقيد معرفة الموضع والزخم معًا."],
+    ["ما وحدة قياس الضغط؟", "الباسكال", "النيوتن", "الجول", "الكلفن", 0, "الباسكال = نيوتن/متر مربع."],
+    ["ما اسم الحمض الموجود في المعدة؟", "الهيدروكلوريك", "الكبريتيك", "الستريك", "اللاكتيك", 0, "حمض الهيدروكلوريك يساعد على الهضم."],
+    ["من صاحب نظرية التطور بالانتخاب الطبيعي؟", "داروين", "لامارك", "مندل", "هاكسلي", 0, "داروين نشر «أصل الأنواع» عام 1859."],
+    ["ما أقرب نجم إلى الأرض بعد الشمس؟", "بروكسيما سنتوري", "سيريوس", "الشعرى", "النجم القطبي", 0, "بروكسيما سنتوري يبعد نحو 4.2 سنة ضوئية."],
+    ["ما اسم المادة الوراثية في الخلية؟", "DNA", "RNA", "البروتين", "الدهون", 0, "الحمض النووي DNA يحمل المعلومات الوراثية."],
+    ["ما مكونات النواة الذرية؟", "بروتونات وإلكترونات", "بروتونات ونيوترونات", "نيوترونات وإلكترونات", "فوتونات", 1, "النواة تحتوي بروتونات موجبة ونيوترونات متعادلة."],
+    ["ما أعمق نقطة في المحيطات؟", "خندق ماريانا", "خندق تونغا", "خندق اليابان", "خندق بورتوريكو", 0, "خندق ماريانا يبلغ عمقه نحو 11 كم."],
+    ["ما اسم العالم الذي اكتشف النشاط الإشعاعي مع زوجها؟", "ماري كوري", "روزاليند فرانكلين", "ليز مايتنر", "أدا لوفليس", 0, "ماري كوري اكتشفت الراديوم وحصلت على نوبل مرتين."],
+    ["ما أول لغة برمجة عالية المستوى شائعة؟", "فورتران", "كوبول", "باسكال", "سي", 0, "فورتران صدرت عام 1957 للحسابات العلمية."],
+    ["ما الاسم العلمي للبروتوكول الذي ينقل صفحات الويب؟", "HTTP", "FTP", "SMTP", "TCP", 0, "HTTP بروتوكول نقل النصوص التشعبية."],
+    ["ما الكوكب الذي يدور حول الشمس في أقصر مدة؟", "عطارد", "الزهرة", "الأرض", "المريخ", 0, "عطارد يكمل دورته في 88 يومًا أرضيًا."],
+    ["ما اسم أشهر قانون يربط الكتلة والطاقة؟", "E=mc²", "F=ma", "PV=nRT", "V=IR", 0, "قانون أينشتاين للكتلة والطاقة."],
+    ["ما أشهر نوع من أشباه الموصلات يُستخدم في الإلكترونيات؟", "السيليكون", "النحاس", "الحديد", "الرصاص", 0, "السيليكون أساس صناعة الشرائح الإلكترونية."]
+  ],
+  5: [
+    ["ما ثابت بلانك تقريبًا؟", "6.6×10⁻³⁴ جول.ث", "3×10⁸ م/ث", "9.8 م/ث²", "1.6×10⁻¹⁹ كولوم", 0, "ثابت بلانك يربط طاقة الفوتون بتردده."],
+    ["ما الجسيم المسؤول عن نقل القوة الكهرومغناطيسية؟", "الفوتون", "الغلوون", "البوزون W", "الجرافيتون", 0, "الفوتون حامل القوة الكهرومغناطيسية."],
+    ["ما اسم نظرية أينشتاين التي تفسر الجاذبية بانحناء الزمكان؟", "النسبية العامة", "النسبية الخاصة", "ميكانيكا الكم", "نظرية الأوتار", 0, "النسبية العامة 1915 تفسر الجاذبية بانحناء الزمكان."],
+    ["ما العنصر الذي يستخدم في المفاعلات النووية كوقود شائع؟", "اليورانيوم 235", "البلوتونيوم 239", "الثوريوم", "الراديوم", 0, "اليورانيوم 235 أكثر وقود المفاعلات شيوعًا."],
+    ["ما مبدأ الديناميكا الحرارية الذي ينص على أن الإنتروبيا تزداد؟", "الثاني", "الأول", "الثالث", "الرابع", 0, "القانون الثاني ينص على زيادة الإنتروبيا في نظام معزول."],
+    ["ما اسم بنية الخلية التي تحتوي على المادة الوراثية في حقيقيات النوى؟", "النواة", "الرايبوسوم", "الميتوكندريا", "الغولجي", 0, "النواة تحوي الكروموسومات."],
+    ["ما الجهاز الذي يقيس التيار الكهربائي؟", "الأميتر", "الفولتميتر", "الأوميتر", "البارومتر", 0, "الأميتر يقيس شدة التيار."],
+    ["من اقترح أن الضوء يتكون من جسيمات (فوتونات)؟", "أينشتاين", "نيوتن", "هويجنز", "ماكسويل", 0, "أينشتاين فسر التأثير الكهروضوئي بفوتونات عام 1905."],
+    ["ما اسم أشهر خوارزمية لضغط البيانات بلا فقد؟", "هوفمان", "فورييه", "ديكسترا", "نيوتن", 0, "ترميز هوفمان يضغط البيانات بلا فقد."],
+    ["ما السرعة المدارية للأرض حول الشمس تقريبًا؟", "30 كم/ث", "10 كم/ث", "100 كم/ث", "1 كم/ث", 0, "الأرض تتحرك نحو 30 كم/ث في مدارها."],
+    ["ما اسم البروتوكول الذي يحمي اتصالات الويب بالتشفير؟", "TLS", "HTTP", "DNS", "SMTP", 0, "TLS يوفر التشفير ويُستخدم في HTTPS."],
+    ["ما الغاز الذي يسبب أكبر مساهمة في الاحتباس الحراري حاليًا؟", "ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الأرجون", 0, "ثاني أكسيد الكربون أهم غازات الدفيئة بفعل النشاط البشري."],
+    ["ما اسم العنصر الذي له الرمز Fe؟", "الحديد", "الفلور", "الفرانسيوم", "الفوسفور", 0, "Fe من Ferrum وتعني الحديد."],
+    ["ما العالم الذي أثبت أن الذرة لها نواة؟", "رذرفورد", "طومسون", "بور", "دالتون", 0, "تجربة رذرفورد 1911 أثبتت وجود النواة."],
+    ["ما الاسم العلمي للطبقة التي تحمي الأرض من الأشعة فوق البنفسجية؟", "الأوزون", "الأيونوسفير", "الستراتوسفير", "التروبوسفير", 0, "طبقة الأوزون تمتص معظم الأشعة فوق البنفسجية."]
+  ]
+};
+/* questions.js — جزء 4: التاريخ والجغرافيا + الألغاز والتفكير المنطقي */
+window.QBANK = window.QBANK || {};
+
+/* ---------- 7) التاريخ والجغرافيا ---------- */
+window.QBANK.hist = {
+  1: [
+    ["ما أطول نهر في مصر؟", "النيل", "الأمازون", "دجلة", "الفرات", 0, "نهر النيل يمر بمصر من الجنوب إلى الشمال."],
+    ["أين تقع الأهرامات؟", "الجيزة", "أسوان", "الإسكندرية", "الأقصر", 0, "أهرامات الجيزة من عجائب الدنيا السبع القديمة."],
+    ["ما الصحراء التي تغطي معظم مساحة مصر؟", "الصحراء الغربية والشرقية", "الصحراء الكبرى فقط", "الربع الخالي", "صحراء غوبي", 0, "مصر يغلب عليها الطابع الصحراوي."],
+    ["ما القارة التي تقع فيها مصر؟", "آسيا", "أفريقيا", "أوروبا", "أستراليا", 1, "مصر تقع في شمال أفريقيا."],
+    ["ما البحر الذي يقع شمال مصر؟", "البحر الأحمر", "البحر المتوسط", "بحر العرب", "البحر الأسود", 1, "البحر المتوسط يحد مصر شمالًا."],
+    ["ما المدينة التي تُعرف بـ«عروس البحر المتوسط»؟", "الإسكندرية", "بورسعيد", "المنصورة", "أسوان", 0, "الإسكندرية تُلقب بعروس البحر المتوسط."],
+    ["ما أقدم حضارة معروفة في مصر؟", "الحضارة المصرية القديمة", "الحضارة الرومانية", "الحضارة الفينيقية", "الحضارة الفارسية", 0, "الحضارة المصرية القديمة من أقدم حضارات العالم."],
+    ["ما الشيء الذي بُني ليكون مقبرة للفراعنة؟", "الهرم", "المعبد", "السد", "القصر", 0, "الأهرامات مقابر ملكية في مصر القديمة."],
+    ["ما القارة التي يوجد بها نهر الأمازون؟", "أفريقيا", "أمريكا الجنوبية", "آسيا", "أوروبا", 1, "الأمازون يمر بأمريكا الجنوبية."],
+    ["ما أكبر دولة في أفريقيا مساحةً؟", "الجزائر", "مصر", "نيجيريا", "جنوب أفريقيا", 0, "الجزائر أكبر دولة أفريقية مساحةً."],
+    ["ما اسم أطول جبال في العالم؟", "جبال الهيمالايا", "جبال الألب", "جبال أطلس", "جبال روكي", 0, "الهيمالايا أعلى سلاسل الجبال."],
+    ["ما العاصمة التي يمر بها نهر النيل عند نهايته؟", "القاهرة", "الخرطوم", "أسوان", "الإسكندرية", 0, "النيل يمر بالقاهرة قبل أن يتفرع للدلتا."],
+    ["أين تقع مدينة الأقصر؟", "في صعيد مصر", "في الدلتا", "في سيناء", "على البحر الأحمر", 0, "الأقصر في جنوب مصر وتضم آثارًا فرعونية عظيمة."],
+    ["ما اسم الصحراء الكبرى في أفريقيا؟", "الصحراء الكبرى", "الربع الخالي", "غوبي", "أتاكاما", 0, "الصحراء الكبرى تمتد في شمال أفريقيا."],
+    ["ما قناة تربط البحر الأحمر بالبحر المتوسط؟", "قناة السويس", "قناة بنما", "قناة كيل", "قناة كورينث", 0, "قناة السويس تربط البحرين وتقع في مصر."]
+  ],
+  2: [
+    ["في أي سنة افتُتحت قناة السويس؟", "1859", "1869", "1875", "1882", 1, "افتُتحت قناة السويس في نوفمبر 1869."],
+    ["من بنى الأهرامات في مصر القديمة؟", "الرومان", "المصريون القدماء", "الإغريق", "الفرس", 1, "المصريون القدماء بنوا الأهرامات قبل آلاف السنين."],
+    ["ما عاصمة المغرب؟", "الدار البيضاء", "الرباط", "مراكش", "فاس", 1, "الرباط هي العاصمة، والدار البيضاء أكبر مدينة."],
+    ["ما عاصمة السعودية؟", "جدة", "الرياض", "مكة", "الدمام", 1, "الرياض عاصمة السعودية."],
+    ["ما الدولة التي تقع فيها مدينة القدس؟", "فلسطين", "الأردن", "لبنان", "سوريا", 0, "القدس في فلسطين."],
+    ["ما أكبر جزيرة عربية؟", "جزيرة سقطرى", "جزيرة فرسان", "جزيرة دلما", "جزيرة أرواد", 0, "سقطرى جزيرة يمنية هي الأكبر عربيًا."],
+    ["في أي قارة تقع دولة البرازيل؟", "أفريقيا", "أمريكا الجنوبية", "آسيا", "أوروبا", 1, "البرازيل أكبر دول أمريكا الجنوبية."],
+    ["ما أطول سلسلة جبال في أفريقيا؟", "أطلس", "جبال دراكنسبرغ", "جبال رونزوري", "جبال الحجاز", 0, "جبال أطلس تمتد في المغرب والجزائر وتونس."],
+    ["ما النهر الذي يمر ببغداد؟", "دجلة", "الفرات", "النيل", "الأردن", 0, "دجلة يمر ببغداد والفرات بالكوفة."],
+    ["ما الدولة التي تُعرف بأرض الكنانة؟", "السودان", "مصر", "العراق", "الشام", 1, "مصر تُكنى بأرض الكنانة."],
+    ["ما اسم أول عاصمة لمصر الإسلامية؟", "الفسطاط", "القاهرة", "الإسكندرية", "منف", 0, "عمرو بن العاص أسس الفسطاط عاصمة لمصر."],
+    ["ما الدولة التي تقع مدينتها الكبرى على مضيق البوسفور؟", "تركيا", "اليونان", "بلغاريا", "جورجيا", 0, "إسطنبول تمتد على البوسفور بين آسيا وأوروبا."],
+    ["في أي سنة هُدمت الدولة العثمانية رسميًا؟", "1918", "1922", "1924", "1930", 2, "أُلغيت الخلافة العثمانية في مارس 1924."],
+    ["ما عاصمة اليونان؟", "أثينا", "سالونيك", "إسطنبول", "نيقوسيا", 0, "أثينا عاصمة اليونان."],
+    ["ما أكبر مدينة في أفريقيا من حيث عدد السكان؟", "القاهرة", "لاغوس", "كينشاسا", "جوهانسبرغ", 1, "لاغوس النيجيرية أكبر مدن أفريقيا سكانًا."]
+  ],
+  3: [
+    ["من هو مؤسس الدولة الأيوبية؟", "صلاح الدين الأيوبي", "نور الدين محمود", "بيبرس", "قطز", 0, "صلاح الدين أسس الدولة الأيوبية في مصر 1171."],
+    ["في أي سنة فتح المسلمون مصر؟", "639م", "650م", "700م", "622م", 0, "فتح عمرو بن العاص مصر عام 639-641م."],
+    ["ما اسم الدولة التي حكمت الأندلس بعد الأمويين؟", "المرابطون والموحدون", "العباسيون", "الفاطميون", "المماليك", 0, "المرابطون ثم الموحدون حكموا الأندلس والمغرب."],
+    ["من بنى مدينة القاهرة؟", "جوهر الصقلي", "صلاح الدين", "عمرو بن العاص", "أحمد بن طولون", 0, "جوهر الصقلي أسس القاهرة الفاطمية عام 969م."],
+    ["ما اسم الدولة التي أسسها العباسيون؟", "الدولة العباسية", "الدولة الأموية", "الدولة الفاطمية", "الدولة الأيوبية", 0, "العباسيون أسسوا دولتهم عام 750م وعاصمتها بغداد."],
+    ["في أي سنة سقطت بغداد على يد المغول؟", "1258م", "1200م", "1300م", "1400م", 0, "سقطت بغداد عام 1258م على يد هولاكو."],
+    ["من قاد المسلمين في معركة حطين؟", "صلاح الدين", "بيبرس", "نور الدين", "قطز", 0, "صلاح الدين انتصر على الصليبيين في حطين 1187م."],
+    ["ما اسم أقدم جامعة في العالم ما زالت تعمل؟", "القرويين", "الأزهر", "بولونيا", "أكسفورد", 0, "جامعة القرويين بفاس تأسست عام 859م."],
+    ["ما الدولة التي أسسها محمد علي في مصر؟", "الأسرة العلوية", "الأيوبية", "المملوكية", "الفاطمية", 0, "محمد علي أسس أسرة حكمت مصر من 1805 إلى 1952."],
+    ["في أي سنة فُتحت القسطنطينية؟", "1453م", "1492م", "1400م", "1500م", 0, "فتحها محمد الفاتح عام 1453م."],
+    ["ما اسم أول حضارة قامت في بلاد الرافدين؟", "السومرية", "البابلية", "الآشورية", "الأكادية", 0, "السومريون أول من أسس مدنًا وكتابة مسمارية."],
+    ["ما عاصمة الدولة الأموية؟", "دمشق", "بغداد", "الكوفة", "مكة", 0, "دمشق عاصمة الأمويين."],
+    ["من هو الرحالة المغربي الذي جاب العالم في القرن الرابع عشر؟", "ابن بطوطة", "ابن جبير", "المسعودي", "الإدريسي", 0, "ابن بطوطة رحل نحو 29 سنة ودوّن رحلته."],
+    ["ما اسم الحرب التي دارت بين مصر وإسرائيل في 1973؟", "حرب أكتوبر", "حرب 1967", "حرب 1956", "حرب الخليج", 0, "حرب أكتوبر 1973 عبرت فيها القوات المصرية القناة."],
+    ["في أي سنة استقلت الجزائر؟", "1954", "1962", "1965", "1970", 1, "استقلت الجزائر عن فرنسا في يوليو 1962."]
+  ],
+  4: [
+    ["من هو مؤسس الدولة الفاطمية في المغرب؟", "عبيد الله المهدي", "جوهر الصقلي", "المعز لدين الله", "الحاكم بأمر الله", 0, "عبيد الله المهدي أسس الدولة الفاطمية في تونس 909م."],
+    ["ما اسم المعركة التي أوقفت تقدم المغول عام 1260؟", "عين جالوت", "حطين", "الزلاقة", "بلاط الشهداء", 0, "قطز وبيبرس انتصرا على المغول في عين جالوت."],
+    ["من هو السلطان المملوكي الذي فتح عكا 1291؟", "الأشرف خليل", "بيبرس", "قطز", "قلاوون", 0, "الأشرف خليل أنهى الوجود الصليبي في عكا 1291م."],
+    ["في أي سنة فُتحت الأندلس؟", "711م", "750م", "800م", "650م", 0, "طارق بن زياد عبر المضيق عام 711م."],
+    ["ما اسم المدينة التي بناها المنصور العباسي؟", "بغداد", "سامراء", "الكوفة", "البصرة", 0, "المنصور أسس بغداد عام 762م."],
+    ["من هو مؤسس علم الجغرافيا العربية الذي رسم خريطة العالم؟", "الإدريسي", "ابن حوقل", "المقدسي", "ياقوت الحموي", 0, "الإدريسي رسم خريطة للعالم في عهد روجر الثاني."],
+    ["ما اسم الدولة التي حكمت مصر من 1250 إلى 1517؟", "المماليك", "الأيوبيون", "العباسيون", "العثمانيون", 0, "حكم المماليك مصر حتى الفتح العثماني 1517."],
+    ["في أي سنة احتُلت مصر من قبل بريطانيا؟", "1882م", "1875م", "1900م", "1914م", 0, "الاحتلال البريطاني بدأ عام 1882م."],
+    ["ما اسم أول عاصمة للدولة العباسية؟", "الكوفة", "بغداد", "سامراء", "دمشق", 0, "الكوفة كانت العاصمة قبل بناء بغداد."],
+    ["من قاد الفتح الإسلامي لبلاد فارس في القادسية؟", "سعد بن أبي وقاص", "خالد بن الوليد", "عمرو بن العاص", "أبو عبيدة", 0, "سعد بن أبي وقاص قاد المسلمين في القادسية."],
+    ["في أي سنة اكتشف كولومبوس أمريكا؟", "1492م", "1498م", "1480م", "1510م", 0, "وصل كولومبوس إلى جزر الكاريبي عام 1492م."],
+    ["ما اسم الحضارة التي بنت مدينة ماتشو بيتشو؟", "الإنكا", "المايا", "الأزتك", "الأولمك", 0, "ماتشو بيتشو بناها شعب الإنكا في بيرو."],
+    ["في أي سنة وقعت معركة الزلاقة؟", "1086م", "1100م", "1200م", "1000م", 0, "الزلاقة 1086م انتصر فيها المرابطون على قشتالة."],
+    ["من هو الخليفة العباسي الذي بنى بيت الحكمة؟", "المأمون", "المنصور", "الرشيد", "المعتصم", 0, "المأمون وسّع بيت الحكمة في بغداد."],
+    ["ما اسم المدينة التي كانت عاصمة الأمويين في الأندلس؟", "قرطبة", "إشبيلية", "غرناطة", "طليطلة", 0, "قرطبة عاصمة الأمويين في الأندلس."]
+  ],
+  5: [
+    ["في أي سنة وقعت معركة ملاذكرد؟", "1071م", "1086م", "1100م", "1050م", 0, "ملاذكرد 1071م فتحت الأناضول أمام السلاجقة."],
+    ["ما اسم المعاهدة التي اعترفت بها بريطانيا باستقلال مصر عام 1922؟", "تصريح 28 فبراير", "معاهدة 1936", "معاهدة فرساي", "اتفاقية الجلاء", 0, "تصريح 28 فبراير 1922 أنهى الحماية البريطانية رسميًا."],
+    ["من هو مؤسس الدولة السلجوقية؟", "طغرل بك", "ألب أرسلان", "ملك شاه", "نظام الملك", 0, "طغرل بك أسس الدولة السلجوقية في القرن الحادي عشر."],
+    ["في أي سنة بدأت الحروب الصليبية؟", "1096م", "1099م", "1120م", "1050م", 0, "الحملة الصليبية الأولى بدأت 1096م."],
+    ["من هو أول من وصل إلى رأس الرجاء الصالح من الأوروبيين؟", "بارثولوميو دياز", "فاسكو دا غاما", "كولومبوس", "ماجلان", 0, "دياز وصل عام 1488م، ودا غاما عبره 1498م."],
+    ["ما اسم الدولة التي أسسها تيمورلنك؟", "الدولة التيمورية", "الدولة المغولية", "الدولة الصفوية", "الدولة العثمانية", 0, "تيمورلنك أسس دولته في سمرقند في القرن الرابع عشر."],
+    ["في أي سنة وقعت معركة واترلو؟", "1815م", "1805م", "1820م", "1812م", 0, "هزيمة نابليون النهائية في يونيو 1815م."],
+    ["ما اسم أول من طاف حول الأرض؟", "ماجلان ورحلته", "كولومبوس", "دا غاما", "كوك", 0, "رحلة ماجلان (1519-1522) أكملها إلكانو حول العالم."],
+    ["من هو مؤسس الدولة السعودية الأولى؟", "محمد بن سعود", "عبد العزيز آل سعود", "فيصل بن تركي", "سعود بن عبد العزيز", 0, "محمد بن سعود أسس الدولة السعودية الأولى 1744م."],
+    ["في أي سنة سقطت الدولة العثمانية بعد الحرب العالمية الأولى؟", "1918م", "1922م", "1924م", "1930م", 1, "أُلغي السلطنة 1922 والخلافة 1924."],
+    ["ما اسم أعظم أسطول بحري في التاريخ الإسلامي الأول الذي هدد القسطنطينية؟", "أسطول معاوية", "أسطول صلاح الدين", "أسطول بيبرس", "أسطول قطز", 0, "أسطول معاوية بن أبي سفيان حاصر القسطنطينية في القرن الأول الهجري."],
+    ["في أي سنة تم توحيد ألمانيا؟", "1871م", "1848م", "1860م", "1890م", 0, "توحيد ألمانيا أُعلن في فرساي عام 1871م."],
+    ["من هو قائد المسلمين في معركة نهاوند؟", "النعمان بن مقرن", "خالد بن الوليد", "سعد بن أبي وقاص", "المثنى", 0, "النعمان بن مقرن قاد المسلمين في نهاوند 21هـ."],
+    ["ما اسم الحضارة التي اخترعت الكتابة المسمارية؟", "السومرية", "المصرية", "الفينيقية", "الإغريقية", 0, "السومريون في بلاد الرافدين اخترعوا المسمارية."],
+    ["في أي سنة وقعت معركة عين جالوت هجريًا؟", "658هـ", "656هـ", "660هـ", "650هـ", 0, "عين جالوت في رمضان 658هـ الموافق 1260م."]
+  ]
+};
+
+/* ---------- 8) الألغاز والتفكير المنطقي ---------- */
+window.QBANK.logic = {
+  1: [
+    ["ما الشيء الذي له أسنان ولا يعض؟", "المشط", "الأسد", "الكلب", "التمساح", 0, "المشط له أسنان لكنه لا يعض."],
+    ["ما الشيء الذي كلما أخذت منه زاد؟", "الحفرة", "الماء", "الرمل", "الطعام", 0, "الحفرة تزيد كلما أخذت منها ترابًا."],
+    ["ما الشيء الذي يمشي بلا أرجل؟", "الوقت", "الكرسي", "الحصان", "القط", 0, "الوقت يمضي دون أن يمشي."],
+    ["إذا كان عندك تفاحتان وأخذت واحدة، كم يبقى معك؟", "ثلاث", "اثنتان", "واحدة", "لا شيء", 2, "أخذت واحدة فبقيت واحدة معك."],
+    ["ما الشيء الذي يكتب ولا يقرأ؟", "القلم", "الكتاب", "الورقة", "الممحاة", 0, "القلم يكتب لكنه لا يقرأ."],
+    ["ما الشيء الذي له عين ولا يرى؟", "الإبرة", "القطة", "البومة", "الطفل", 0, "الإبرة لها عين (الثقب) لكنها لا ترى."],
+    ["أكمل: 2، 4، 6، 8، ...", "9", "10", "11", "12", 1, "الأرقام تزيد بمقدار 2 كل مرة."],
+    ["ما الشيء الذي نفتحه ولا نراه؟", "السر", "الباب", "الشباك", "الكتاب", 0, "السر يُفتح بالكلام دون أن يُرى."],
+    ["ما الشيء الذي يجري ولا يتعب؟", "الماء", "العداء", "الحصان", "السيارة", 0, "الماء يجري في النهر بلا تعب."],
+    ["كم مرة يظهر الرقم 1 في الأعداد من 1 إلى 10؟", "مرة", "مرتان", "ثلاث", "أربع", 1, "يظهر في 1 و10."],
+    ["ما الشيء الذي يُسمع ولا يُرى؟", "الصوت", "الضوء", "الظل", "الحجر", 0, "الصوت يُسمع لكن لا يُرى."],
+    ["إذا كان اليوم الثلاثاء، فما اليوم بعد ثلاثة أيام؟", "الخميس", "الجمعة", "السبت", "الأحد", 1, "الثلاثاء + 3 = الجمعة."],
+    ["ما الشيء الذي يكون أخف عندما يصبح أكبر؟", "البالون", "الصخرة", "الحديد", "الماء", 0, "البالون المنفوخ أخف نسبيًا وأكبر حجمًا."],
+    ["ما الشيء الذي يملك أوراقًا ولا يكون شجرة؟", "الكتاب", "الورد", "الجذر", "الغصن", 0, "الكتاب له أوراق وليس شجرة."],
+    ["ما العدد الناقص: 1، 3، 5، 7، ...", "8", "9", "10", "11", 1, "الأعداد الفردية تزيد بمقدار 2."]
+  ],
+  2: [
+    ["إذا كانت الساعة 3:15، فكم دقيقة تبقى حتى الساعة 4:00؟", "35", "45", "55", "15", 1, "من 3:15 إلى 4:00 = 45 دقيقة."],
+    ["ثلاثة أشخاص صافح كل منهم الآخر مرة واحدة، كم مصافحة؟", "2", "3", "4", "6", 1, "ثلاث مصافحات: أ-ب، أ-ج، ب-ج."],
+    ["إذا كان عمر أحمد ضعف عمر أخيه 6 سنوات، فكم عمر أحمد؟", "6", "9", "12", "15", 2, "6×2=12 سنة."],
+    ["ما الرقم الذي إذا ضربته في نفسه كان الناتج 49؟", "6", "7", "8", "9", 1, "7×7=49."],
+    ["ما الشيء الذي لا يمكن أن تحمله ولو كان خفيفًا؟", "أنفاسك", "الريشة", "الورقة", "القلم", 0, "لا يمكنك حمل نفسك أو أنفاسك."],
+    ["أكمل المتتابعة: 2، 6، 12، 20، ...", "26", "28", "30", "32", 2, "الفرق يزيد 4 ثم 6 ثم 8 ثم 10 → 30."],
+    ["أي الكلمات لا تنتمي للمجموعة: قلم، ورقة، كتاب، سيارة؟", "قلم", "ورقة", "كتاب", "سيارة", 3, "السيارة ليست أداة كتابة أو قراءة."],
+    ["كم عدد الأشهر التي بها 28 يومًا على الأقل؟", "شهر واحد", "ستة", "اثنا عشر", "أحد عشر", 2, "كل شهور السنة بها 28 يومًا على الأقل."],
+    ["إذا كانت 5 أقلام بـ 10 جنيهات، فكم ثمن 3 أقلام؟", "4", "5", "6", "7", 2, "القلم بجنيهان، إذن 3 أقلام = 6."],
+    ["ما الشيء الذي كلما زاد نقص؟", "العمر", "المال", "الماء", "الطعام", 0, "كلما زاد عمرك نقص ما بقي منه."],
+    ["ديك يبيض بيضة على سقف مائل، إلى أي جهة تسقط؟", "يمينًا", "يسارًا", "لا يبيض الديك", "إلى الأمام", 2, "الديك لا يبيض أصلًا."],
+    ["ما العدد الذي يلي 39 في المتتابعة: 3، 9، 27، ...؟", "79", "81", "89", "99", 1, "كل حد يضرب في 3 → 81."],
+    ["ما الشيء الذي يوجد في وسط باريس؟", "حرف الراء", "برج إيفل", "نهر السين", "اللوفر", 0, "حرف الراء في كلمة «باريس» في الوسط."],
+    ["لديك ثلاث تفاحات وأخذت اثنتين، كم معك؟", "واحدة", "اثنتان", "ثلاث", "لا شيء", 1, "التي أخذتها هي التي معك: اثنتان."],
+    ["أي شهر يحتوي على 29 يومًا في السنة الكبيسة؟", "يناير", "فبراير", "مارس", "أبريل", 1, "فبراير يصبح 29 يومًا في السنة الكبيسة."]
+  ],
+  3: [
+    ["إذا كان 3 عمال ينجزون العمل في 6 أيام، فكم يومًا يحتاج 6 عمال بنفس السرعة؟", "3", "4", "6", "12", 0, "ضعف العدد نصف الوقت = 3 أيام."],
+    ["قطار طوله 100م يمر بنفق 100م بسرعة 10م/ث، كم يستغرق؟", "10 ث", "20 ث", "30 ث", "40 ث", 1, "يجب أن يقطع 200م (طوله + النفق) بسرعة 10م/ث."],
+    ["ما أصغر عدد أولي؟", "0", "1", "2", "3", 2, "2 أصغر عدد أولي وهو الوحيد الزوجي."],
+    ["إذا كانت الساعة 3:00، فما الزاوية بين العقربين؟", "45°", "60°", "90°", "120°", 2, "عقرب الساعات على 3 والدقائق على 12 بزاوية 90 درجة."],
+    ["أكمل: 1، 1، 2، 3، 5، 8، ...", "11", "12", "13", "15", 2, "متتابعة فيبوناتشي: مجموع آخر عددين = 13."],
+    ["كم مرة يلتقي عقربا الساعة في 12 ساعة؟", "10", "11", "12", "13", 1, "يلتقيان 11 مرة كل 12 ساعة."],
+    ["راعٍ لديه 17 خروفًا مات كلها إلا 8، كم بقي؟", "9", "8", "17", "0", 1, "بقي 8 لأن «مات كلها إلا 8»."],
+    ["ما العدد الذي إذا أضفت له 5 وضعفت الناتج حصلت على 30؟", "5", "8", "10", "12", 2, "10+5=15، ×2=30."],
+    ["ما الشيء الذي يحتاج إلى كسر لاستخدامه؟", "البيضة", "الكرسي", "القلم", "الكتاب", 0, "البيضة تُكسر لاستخدامها."],
+    ["في غرفة 4 زوايا، في كل زاوية قطة، أمام كل قطة 3 قطط، كم قطة؟", "4", "8", "12", "16", 0, "كل قطة ترى الثلاث الأخريات أمامها، فالعدد 4."],
+    ["إذا كان 2 + 3 = 10 و4 + 5 = 18، فما 6 + 7؟", "26", "28", "30", "32", 0, "القاعدة: (أ+ب)×2 → (6+7)×2=26."],
+    ["ما عدد المثلثات في شكل مربع مقسم بقطرين؟", "4", "6", "8", "12", 2, "القطران يصنعان 8 مثلثات صغيرة."],
+    ["كم عدد الأعداد الزوجية بين 1 و10؟", "4", "5", "6", "7", 1, "2، 4، 6، 8، 10 = خمسة."],
+    ["ما الرقم الناقص: 8، 27، 64، ...؟", "100", "121", "125", "144", 2, "مكعبات: 2³، 3³، 4³، ثم 5³=125."],
+    ["أي رقم يمكن رسمه بعودين من الثقاب؟", "5 (V بالروماني)", "4", "6", "9", 0, "حرف V بالروماني يعني 5 ويُرسم بعودين."]
+  ],
+  4: [
+    ["ما أصغر عدد يقبل القسمة على 1،2،3،4،5،6 دون باق؟", "30", "60", "120", "72", 1, "المضاعف المشترك الأصغر لـ1-6 هو 60."],
+    ["إذا كانت 5 ماكينات تنتج 5 قطع في 5 دقائق، فكم ماكينة تنتج 100 قطعة في 100 دقيقة؟", "5", "10", "20", "100", 0, "كل ماكينة تنتج قطعة كل 5 دقائق → 5 ماكينات تكفي."],
+    ["ما العدد الذي إذا قسمته على 4 وأضفت 6 حصلت على 10؟", "12", "16", "20", "24", 1, "16÷4=4، +6=10."],
+    ["كم عدد المربعات في رقعة شطرنج 8×8؟", "64", "204", "256", "100", 1, "مجموع المربعات 1²+2²+...+8² = 204."],
+    ["ما الشيء الذي يزيد إذا أخذت منه؟", "المعرفة", "المال", "الماء", "الطعام", 0, "المعرفة تزيد بالتعليم والمشاركة."],
+    ["إذا كان اليوم الجمعة، فما اليوم بعد 100 يوم؟", "السبت", "الأحد", "الاثنين", "الثلاثاء", 1, "100 ÷ 7 = 14 والباقي 2 → الجمعة+2 = الأحد."],
+    ["ما الرقم التالي: 1، 4، 9، 16، 25، ...؟", "30", "36", "42", "49", 1, "مربعات الأعداد: 6²=36."],
+    ["أيهما أثقل: كيلوجرام من الحديد أم كيلوجرام من القطن؟", "الحديد", "القطن", "متساويان", "يعتمد على الحجم", 2, "كلاهما كيلوجرام واحد، فالوزن متساوٍ."],
+    ["رجل عمره 40 وابنه 10، بعد كم سنة يصبح عمر الأب ضعف الابن؟", "10", "15", "20", "25", 2, "40+20=60 و10+20=30."],
+    ["ما العدد الذي نصفه ثلثه؟", "لا يوجد إلا الصفر", "1", "2", "3", 0, "المعادلة س/2 = س/3 لا تتحقق إلا عند س=0."],
+    ["في سباق تجاوزت الثاني، فما مركزك؟", "الأول", "الثاني", "الثالث", "الأخير", 1, "تجاوزت الثاني فأصبحت في مركزه."],
+    ["كم عدد المرات التي يظهر فيها الرقم 7 بين 1 و100؟", "10", "19", "20", "21", 2, "في خانة العشرات 10 وفي الآحاد 10 = 20."],
+    ["إذا كان 3 قطط تصطاد 3 فئران في 3 دقائق، فكم دقيقة تحتاج 100 قطة لـ100 فأر؟", "3", "33", "100", "10", 0, "كل قطة تصطاد فأرًا في 3 دقائق، فالزمن ثابت."],
+    ["ما الشيء الذي لا يمكن قياسه ولا يُرى لكنه يمر؟", "الوقت", "الهواء", "الضوء", "الصوت", 0, "الوقت لا يُرى ولا يُمسك لكنه يمر."],
+    ["إذا وضعت 3 صناديق فوق بعضها ثم أزلت الأوسط، كم يبقى؟", "2", "3", "1", "0", 0, "يتبقى الصندوقان العلوي والسفلي."]
+  ],
+  5: [
+    ["ما عدد الطرق لترتيب 3 كتب على رف؟", "3", "6", "9", "12", 1, "3! = 6."],
+    ["كم عدد كلمات المرور الممكنة من 3 أرقام مختلفة من 1-9؟", "504", "729", "900", "999", 0, "9×8×7 = 504."],
+    ["إذا كان احتمال ظهور وجه العملة 50%، فما احتمال ظهور الصورة مرتين متتاليتين؟", "25%", "50%", "75%", "100%", 0, "0.5×0.5 = 0.25."],
+    ["ما العدد الذي يلي 2، 3، 5، 7، 11، ...؟", "12", "13", "14", "15", 1, "الأعداد الأولية المتتابعة."],
+    ["ثلاثة صناديق: أحدهما تفاح والثاني برتقال والثالث مختلط، والملصقات كلها خاطئة. كم صندوقًا تفتح لتصحح الجميع؟", "1", "2", "3", "لا يمكن", 0, "تفتح صندوق «المختلط» فقط لتحديد الباقي."],
+    ["إذا كانت الزاوية 45°، فما الزاوية المتممة لها؟", "45°", "90°", "135°", "180°", 0, "مجموع الزاويتين المتكاملتين 90° → 45°."],
+    ["ما مجموع الأعداد من 1 إلى 100؟", "4950", "5050", "5500", "6050", 1, "ن×(ن+1)/2 = 100×101/2 = 5050."],
+    ["راعٍ يبيع نصف أغنامه وواحدًا، ثم نصف الباقي وواحدًا، ويبقى له 3. كم كان لديه؟", "10", "14", "18", "22", 2, "بالحل العكسي: (3+1)×2=8، ثم (8+1)×2=18."],
+    ["ما أصغر عدد يكتب بأربعة أرقام مختلفة ويقبل القسمة على 9؟", "1026", "1053", "1234", "1404", 0, "1+0+2+6=9، فأصغر عدد هو 1026."],
+    ["كم عدد أضلاع المضلع الذي مجموع زواياه الداخلية 540°؟", "4", "5", "6", "7", 1, "5×180-360 = 540 → خمسة أضلاع."],
+    ["إذا كانت سرعة القطار 60 كم/س، فكم دقيقة لقطع 45 كم؟", "30", "45", "50", "60", 1, "45/60 ساعة = 0.75 ساعة = 45 دقيقة."],
+    ["ما الشيء الذي له بداية بلا نهاية؟", "الدائرة", "المربع", "الخط المستقيم", "المثلث", 0, "الدائرة تبدأ من نقطة وتدور بلا نهاية."],
+    ["في مجموعة من 10 أشخاص، كم مصافحة لو صافح كل شخص الآخرين مرة واحدة؟", "45", "50", "90", "100", 0, "10×9/2 = 45."],
+    ["ما الرقم المفقود: 3، 7، 15، 31، ...؟", "47", "53", "63", "65", 2, "كل حد ×2 +1 → 63."],
+    ["ما الرقم الناقص في 4، 9، 16، 25، 36، ...؟", "45", "49", "50", "64", 1, "7² = 49."]
+  ]
+};
+/* questions.js — جزء 5: أسئلة الذكاء وسرعة البديهة */
+window.QBANK = window.QBANK || {};
+
+/* ---------- 9) أسئلة الذكاء وسرعة البديهة ---------- */
+window.QBANK.iq = {
+  1: [
+    ["كم يصبح 2 + 2 × 2؟", "6", "8", "4", "10", 0, "الضرب قبل الجمع: 2×2=4، +2=6."],
+    ["ما نصف 50؟", "20", "25", "30", "45", 1, "50÷2=25."],
+    ["إذا كانت الساعة 12، فما بعد ساعة واحدة؟", "1", "2", "11", "12", 0, "بعد 12 تأتي الساعة 1."],
+    ["أي كلمة لا تشبه الباقي: تفاح، موز، جزر، عنب؟", "تفاح", "موز", "جزر", "عنب", 2, "الجزر خضار والباقي فواكه."],
+    ["كم عدد أضلاع المثلث؟", "اثنان", "ثلاثة", "أربعة", "خمسة", 1, "المثلث له ثلاثة أضلاع."],
+    ["أكمل: أ، ب، ت، ...", "ث", "ج", "ح", "خ", 0, "ترتيب الحروف: أ ب ت ث."],
+    ["ما الشيء الذي إذا ضربته في 1 بقي كما هو؟", "أي رقم", "الصفر فقط", "الواحد فقط", "لا شيء", 0, "أي رقم × 1 = نفسه."],
+    ["كم عدد أصابع اليدين معًا؟", "خمسة", "ثمانية", "عشرة", "اثنا عشر", 2, "5+5=10."],
+    ["ما أسرع: 60 دقيقة أم ساعة؟", "متساويان", "60 دقيقة", "ساعة", "لا يمكن المقارنة", 0, "60 دقيقة = ساعة بالضبط."],
+    ["كم ثلاثة أضعاف الرقم 3؟", "6", "9", "12", "3", 1, "3×3=9."],
+    ["ما الكلمة التي تُقرأ من الجهتين بنفس الشكل؟", "باب", "قلم", "كتاب", "ورق", 0, "«باب» تُقرأ بنفس الشكل من الجهتين."],
+    ["كم ثانية في الدقيقة؟", "30", "60", "100", "120", 1, "الدقيقة 60 ثانية."],
+    ["أي شهر يأتي بعد سبتمبر؟", "أكتوبر", "نوفمبر", "أغسطس", "ديسمبر", 0, "بعد سبتمبر أكتوبر."],
+    ["كم يساوي 100 − 99؟", "0", "1", "2", "10", 1, "100−99=1."],
+    ["ما الشيء الذي يكون أكبر من الفيل وأخف من الريشة؟", "الظل", "الجبل", "الماء", "الريح", 0, "الظل كبير الحجم بلا وزن."]
+  ],
+  2: [
+    ["كم يساوي 15 × 4؟", "45", "50", "60", "65", 2, "15×4=60."],
+    ["ما الرقم الناقص: 2، 4، 8، 16، ...؟", "20", "24", "32", "64", 2, "كل رقم يُضرب في 2."],
+    ["إذا كان ثمن 3 كتب 45 جنيهًا، فما ثمن كتاب واحد؟", "12", "15", "18", "20", 1, "45÷3=15."],
+    ["أي الكلمات التالية ليست من نفس العائلة: قطة، كلب، أسد، طاولة؟", "قطة", "كلب", "أسد", "طاولة", 3, "الطاولة جماد والباقي حيوانات."],
+    ["كم دقيقة في نصف ساعة؟", "15", "20", "30", "45", 2, "نصف الساعة 30 دقيقة."],
+    ["ما ناتج 7 × 8؟", "48", "54", "56", "64", 2, "7×8=56."],
+    ["إذا كان اليوم الأحد، فما اليوم بعد أسبوع؟", "السبت", "الأحد", "الاثنين", "الجمعة", 1, "بعد سبعة أيام يعود نفس اليوم."],
+    ["أكمل: 3، 6، 9، 12، ...", "14", "15", "16", "18", 1, "زيادة بمقدار 3."],
+    ["كم عدد الحروف في كلمة «مدرسة»؟", "أربعة", "خمسة", "ستة", "سبعة", 1, "م-د-ر-س-ة = خمسة حروف."],
+    ["ما أكبر: نصف 100 أم ثلث 90؟", "نصف 100", "ثلث 90", "متساويان", "لا يمكن", 0, "50 أكبر من 30."],
+    ["كم يساوي 9 × 9 − 80؟", "0", "1", "2", "3", 1, "81−80=1."],
+    ["أي شيء يزيد عند مشاركته مع الآخرين؟", "المعرفة", "المال", "الطعام", "الوقود", 0, "المعرفة تزيد عند مشاركتها."],
+    ["ما الرقم الذي إذا أضفت إليه 4 صار 10؟", "4", "5", "6", "7", 2, "10−4=6."],
+    ["كم ضلعًا في المربع والمستطيل معًا؟", "6", "8", "10", "12", 1, "4+4=8."],
+    ["ما الكلمة التي تعني عكس «قليل»؟", "كثير", "بعض", "نادر", "قدر", 0, "عكس قليل كثير."]
+  ],
+  3: [
+    ["كم يساوي 25% من 200؟", "25", "40", "50", "75", 2, "200×0.25=50."],
+    ["إذا كان 12 ÷ 3 = 4، فما 120 ÷ 30؟", "3", "4", "40", "400", 1, "النسبة نفسها: 120÷30=4."],
+    ["أكمل: 5، 10، 20، 40، ...", "60", "70", "80", "100", 2, "كل حد مضاعف للذي قبله → 80."],
+    ["ما ناتج 100 ÷ 4 + 5؟", "20", "25", "30", "35", 2, "25+5=30."],
+    ["إذا كانت سرعتك 60 كم/س، فكم تقطع في نصف ساعة؟", "20 كم", "30 كم", "40 كم", "60 كم", 1, "نصف ساعة = 30 كم."],
+    ["كم مرة يظهر حرف اللام في كلمة «الاستقلال»؟", "اثنان", "ثلاثة", "أربعة", "خمسة", 2, "الاستقلال: ا-ل-ا-س-ت-ق-ل-ا-ل → أربع لامات."],
+    ["أي رقم يلي: 1، 8، 27، 64، ...؟", "100", "125", "144", "169", 1, "مكعبات الأعداد 1³…5³=125."],
+    ["ما ناتج 3 + 4 × 2 − 1؟", "13", "10", "9", "11", 1, "3+8−1=10."],
+    ["إذا كان عند 5 أشخاص 5 سيارات، لكل سيارة 4 مقاعد، فكم مقعدًا إجمالًا؟", "9", "20", "25", "30", 1, "5×4=20."],
+    ["ما ناتج 44 ÷ 4 + 11؟", "11", "22", "33", "44", 1, "44÷4=11، ثم +11=22."],
+    ["كم يساوي 1/4 + 1/4؟", "1/8", "1/2", "2/4 فقط", "1/4", 1, "1/4+1/4=2/4=1/2."],
+    ["أي كلمة لا تشبه الباقي: نهر، بحر، محيط، جبل؟", "نهر", "بحر", "محيط", "جبل", 3, "الجبل تضاريس والبقية مسطحات مائية."],
+    ["كم عدد الأعداد الأولية بين 1 و10؟", "3", "4", "5", "6", 1, "2، 3، 5، 7 = أربعة."],
+    ["ما الرقم المفقود: 6، 12، 24، 48، ...؟", "60", "72", "96", "100", 2, "كل حد ×2 → 96."],
+    ["إذا كان 8 × 5 = 40، فما 80 × 5؟", "40", "400", "4000", "45", 1, "زيادة صفر واحد → 400."]
+  ],
+  4: [
+    ["كم يساوي 17 × 11؟", "177", "187", "197", "207", 1, "17×10=170 +17=187."],
+    ["إذا كان 3 أشخاص يستغرقون 3 ساعات لدهان غرفة، فكم يستغرق 9 أشخاص بنفس السرعة؟", "ساعة", "3 ساعات", "9 ساعات", "نصف ساعة", 0, "ثلاثة أمثال العمال = ثلث الوقت = ساعة."],
+    ["أكمل: 2، 5، 11، 23، ...", "35", "47", "48", "50", 1, "كل حد ×2+1 → 47."],
+    ["ما ناتج (6 + 4) × (9 − 6)؟", "20", "30", "40", "50", 1, "10×3=30."],
+    ["إذا كان سعر القطعة 25 وخصمها 20%، فما سعرها بعد الخصم؟", "18", "20", "22", "23", 1, "خصم 5 → 20."],
+    ["كم عدد المكعبات الصغيرة في مكعب 3×3×3؟", "9", "18", "27", "36", 2, "3×3×3=27."],
+    ["ما الرقم الذي إذا قسمته على 5 ثم أضفت 3 صار 7؟", "10", "15", "20", "25", 2, "20÷5=4، +3=7."],
+    ["إذا كان نصف عدد = 18، فما ثلثه؟", "6", "9", "12", "15", 2, "العدد 36، ثلثه 12."],
+    ["كم ثانية في ربع ساعة؟", "600", "750", "900", "1000", 2, "15×60=900."],
+    ["أي مجموعة أعداد تختلف عن الباقي: 2،4،6 / 1،3،5 / 7،9،11 / 2،4،8؟", "2،4،6", "1،3،5", "7،9،11", "2،4،8", 3, "2،4،8 ليست متتابعة عددية بفارق ثابت."],
+    ["إذا أردت ترتيب 4 أشخاص في صف، فكم ترتيبًا ممكنًا؟", "8", "12", "24", "36", 2, "4! = 24."],
+    ["ما ناتج 100 − 25 + 25 − 50؟", "25", "50", "75", "100", 1, "100−25=75، +25=100، −50=50."],
+    ["إذا كانت الزاوية بين عقربي الساعة 6:00؟", "90°", "120°", "180°", "45°", 2, "عند 6 يكون العقربان على استقامة واحدة = 180°."],
+    ["كم مرة يزيد 90 على 45؟", "مرتين", "ثلاث مرات", "مرة ونصف", "نفس المقدار", 0, "45×2=90."],
+    ["ما الرقم المفقود: 7، 14، 28، 56، ...؟", "70", "84", "112", "126", 2, "كل حد ×2 → 112."]
+  ],
+  5: [
+    ["كم يساوي 13² − 12²؟", "1", "25", "26", "169", 1, "169−144=25."],
+    ["إذا كان 2/3 من عدد = 24، فما العدد؟", "30", "32", "36", "40", 2, "24÷2×3=36."],
+    ["كم عدد الأعداد بين 1 و100 التي تقبل القسمة على 3 و4 معًا؟", "6", "8", "10", "12", 1, "المضاعفات المشتركة 12،24،…،96 = 8."],
+    ["ما ناتج 2⁵ + 2⁴؟", "48", "56", "64", "72", 0, "32+16=48."],
+    ["إذا كانت الزاوية 120°، فما الزاوية المكملة لها؟", "30°", "60°", "100°", "240°", 1, "المكملة 180−120=60."],
+    ["كم عدد كلمات المرور من 4 أرقام مسموح بها التكرار؟", "1000", "5000", "10000", "4000", 2, "10⁴ = 10000."],
+    ["ما أصغر عدد يقبل القسمة على 2،3،4،5،6 في الوقت نفسه؟", "30", "60", "90", "120", 1, "المضاعف المشترك الأصغر = 60."],
+    ["إذا كان نصف ربع عدد = 5، فما العدد؟", "20", "30", "40", "50", 2, "ربع العدد=10، العدد=40."],
+    ["ما الرقم التالي: 1، 1، 2، 3، 5، 8، 13، ...؟", "18", "20", "21", "26", 2, "فيبوناتشي: 8+13=21."],
+    ["كم يساوي (20 × 5) ÷ (10 ÷ 5)؟", "10", "25", "50", "100", 2, "100 ÷ 2 = 50."],
+    ["ما عدد الأيام في 5 أسابيع و3 أيام؟", "33", "35", "38", "40", 2, "5×7=35، +3=38."],
+    ["إذا كانت نسبة النجاح 80% في مجموعة من 60، فكم عدد الناجحين؟", "40", "48", "50", "54", 1, "60×0.8=48."],
+    ["ما الفرق بين مربع 10 ومكعب 3؟", "90", "91", "95", "100", 1, "100−27=91."],
+    ["إذا قسمنا 100 على 0.5 فما الناتج؟", "50", "100", "200", "500", 2, "100÷0.5 = 200."],
+    ["ما الرقم الذي إذا أضفت له 25% منه صار 100؟", "70", "75", "80", "85", 2, "1.25×80=100."]
+  ]
+};
+
+</script>
+<script>
+/* =========================================================
+   storage.js — حفظ التقدم والنتائج وسجل الأسئلة في LocalStorage
+   يعمل بلا إنترنت، ويسقط إلى الذاكرة إذا منع المتصفح التخزين
+   (مثل بعض إعدادات فتح الملف مباشرة file://)
+   ========================================================= */
+window.Store = (function () {
+  var KEY = "brainchallenge.state.v1";
+  var memoryFallback = false;
+  var memoryCopy = null;
+
+  function defaults() {
+    return {
+      v: 1,
+      settings: { sound: true, anim: true, exp: true },
+      profile: { age: null, cats: [], mode: "normal" },
+      progress: { unlocked: 1, stars: {} },      // stars[stage] = 0..3
+      totals: {
+        points: 0,
+        answered: 0,
+        correct: 0,
+        wrong: 0,
+        stagesDone: 0,
+        bestRun: 0,        // أفضل عدد إجابات صحيحة في مرحلة
+        runs: 0,           // عدد الجولات الملعوبة
+        perfect: 0,        // عدد المراحل الكاملة بلا أخطاء
+        bestStreak: 0
+      },
+      byCat: {},           // byCat[catId] = {a: answered, c: correct}
+      used: {},            // used["cat|diff"] = [ids]
+      achievements: []     // قائمة معرّفات الإنجازات المفتوحة
+    };
+  }
+
+  var state = defaults();
+
+  function canUseLS() {
+    try {
+      var t = "__bc_test__";
+      window.localStorage.setItem(t, "1");
+      window.localStorage.removeItem(t);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  var lsOK = canUseLS();
+  if (!lsOK) memoryFallback = true;
+
+  function load() {
+    if (lsOK) {
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          state = merge(defaults(), parsed);
+        }
+      } catch (e) {
+        state = defaults();
+      }
+    } else if (memoryCopy) {
+      state = merge(defaults(), memoryCopy);
+    }
+    return state;
+  }
+
+  function merge(base, saved) {
+    // دمج آمن: يحفظ القيم القديمة ويضمن وجود كل المفاتيح
+    if (!saved || typeof saved !== "object") return base;
+    base.settings = Object.assign(base.settings, saved.settings || {});
+    base.profile = Object.assign(base.profile, saved.profile || {});
+    base.progress = Object.assign(base.progress, saved.progress || {});
+    base.totals = Object.assign(base.totals, saved.totals || {});
+    if (saved.byCat && typeof saved.byCat === "object") base.byCat = saved.byCat;
+    if (saved.used && typeof saved.used === "object") base.used = saved.used;
+    if (Array.isArray(saved.achievements)) base.achievements = saved.achievements;
+    if (typeof saved.v === "number") base.v = saved.v;
+    return base;
+  }
+
+  function save() {
+    if (lsOK) {
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) {
+        memoryFallback = true;
+        memoryCopy = JSON.parse(JSON.stringify(state));
+      }
+    } else {
+      memoryCopy = JSON.parse(JSON.stringify(state));
+    }
+  }
+
+  function get() { return state; }
+
+  /* ---- سجل الأسئلة المستخدمة: مفتاح لكل قسم + مستوى ---- */
+  function usedKey(cat, diff) { return cat + "|" + diff; }
+
+  function getUsed(cat, diff) {
+    var k = usedKey(cat, diff);
+    if (!Array.isArray(state.used[k])) state.used[k] = [];
+    return state.used[k];
+  }
+
+  function markUsed(cat, diff, ids) {
+    var arr = getUsed(cat, diff);
+    for (var i = 0; i < ids.length; i++) {
+      if (arr.indexOf(ids[i]) === -1) arr.push(ids[i]);
+    }
+    save();
+  }
+
+  function clearUsed(cat, diff) {
+    if (cat && diff) delete state.used[usedKey(cat, diff)];
+    else state.used = {};
+    save();
+  }
+
+  function usedCount(cat, diff) { return getUsed(cat, diff).length; }
+
+  /* ---- التقدم والنتائج ---- */
+  function addResult(res) {
+    // res = {correct, wrong, stage, stars, points, perCat:[{cat,correct,wrong}], streak}
+    var t = state.totals;
+    t.points += res.points;
+    t.answered += res.correct + res.wrong;
+    t.correct += res.correct;
+    t.wrong += res.wrong;
+    t.runs += 1;
+    if (res.correct > t.bestRun) t.bestRun = res.correct;
+    if (res.correct + res.wrong === 15 && res.wrong === 0) t.perfect += 1;
+    if (res.streak && res.streak > t.bestStreak) t.bestStreak = res.streak;
+
+    (res.perCat || []).forEach(function (pc) {
+      var row = state.byCat[pc.cat] || { a: 0, c: 0 };
+      row.a += pc.correct + pc.wrong;
+      row.c += pc.correct;
+      state.byCat[pc.cat] = row;
+    });
+
+    if (res.passed) {
+      var prev = state.progress.stars[res.stage] || 0;
+      if (res.stars > prev) state.progress.stars[res.stage] = res.stars;
+      if (res.stage >= state.progress.unlocked) {
+        state.progress.unlocked = Math.min(50, res.stage + 1);
+      }
+      if (!state.progress.stars[res.stage] && res.stars === 0) state.progress.stars[res.stage] = 0;
+      state.totals.stagesDone = Object.keys(state.progress.stars).length;
+    }
+    save();
+  }
+
+  function level() {
+    return Math.floor(state.totals.points / 500) + 1;
+  }
+
+  function levelProgress() {
+    return (state.totals.points % 500) / 500;
+  }
+
+  function totalStars() {
+    var s = 0;
+    for (var k in state.progress.stars) s += state.progress.stars[k] || 0;
+    return s;
+  }
+
+  function unlockAchievement(id) {
+    if (state.achievements.indexOf(id) === -1) {
+      state.achievements.push(id);
+      save();
+      return true;
+    }
+    return false;
+  }
+
+  function resetProgress() {
+    state.progress = { unlocked: 1, stars: {} };
+    state.totals = defaults().totals;
+    state.byCat = {};
+    state.achievements = [];
+    save();
+  }
+
+  function resetUsed() {
+    state.used = {};
+    save();
+  }
+
+  return {
+    load: load,
+    save: save,
+    get: get,
+    getUsed: getUsed,
+    markUsed: markUsed,
+    clearUsed: clearUsed,
+    usedCount: usedCount,
+    addResult: addResult,
+    level: level,
+    levelProgress: levelProgress,
+    totalStars: totalStars,
+    unlockAchievement: unlockAchievement,
+    resetProgress: resetProgress,
+    resetUsed: resetUsed,
+    storageAvailable: function () { return !memoryFallback; }
+  };
+})();
+
+</script>
+<script>
+/* =========================================================
+   script.js - محرك لعبة «تحدي العقول»
+   كل شيء محلي: لا API، لا مكتبات، لا خطوط خارجية
+   ========================================================= */
+(function () {
+  "use strict";
+
+  /* ---------- أدوات مساعدة ---------- */
+  var AR_DIGITS = "0123456789";
+  function num(n) {
+    return String(n).replace(/\d/g, function (d) { return AR_DIGITS[+d]; });
+  }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function catById(id) {
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].id === id) return CATEGORIES[i];
+    return { id: id, name: id, icon: "ic-gen", color: "#7c5cff" };
+  }
+  function ageById(id) {
+    for (var i = 0; i < AGES.length; i++) if (AGES[i].id === id) return AGES[i];
+    return AGES[0];
+  }
+  var REAL_CATS = CATEGORIES.filter(function (c) { return c.id !== "mixed"; }).map(function (c) { return c.id; });
+
+  /* ---------- الحالة ---------- */
+  var S = null;
+  var game = null;
+  var toastTimer = null;
+
+  /* ---------- الصوت (WebAudio محلي بدون ملفات) ---------- */
+  var actx = null;
+  function tone(freq, dur, type, vol, delay) {
+    if (!S || !S.settings.sound) return;
+    try {
+      if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      var t0 = actx.currentTime + (delay || 0);
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t0); o.stop(t0 + dur + 0.02);
+    } catch (e) { /* الصوت غير متاح، فلا نكسر اللعبة */ }
+  }
+  function sfx(kind) {
+    if (kind === "ok") { tone(660, 0.16, "sine", 0.07); tone(990, 0.18, "sine", 0.05, 0.08); }
+    else if (kind === "bad") { tone(220, 0.22, "triangle", 0.08); tone(150, 0.24, "triangle", 0.06, 0.1); }
+    else if (kind === "win") { tone(523, 0.16, "sine", 0.07); tone(659, 0.16, "sine", 0.07, 0.14); tone(784, 0.28, "sine", 0.07, 0.28); }
+    else if (kind === "tap") { tone(420, 0.06, "sine", 0.04); }
+  }
+
+  /* ---------- التنقل بين الشاشات ---------- */
+  var SCREENS = ["home", "age", "cats", "mode", "stages", "play", "result", "lives", "win", "stats", "settings"];
+  var current = "home";
+
+  function show(name) {
+    if (SCREENS.indexOf(name) === -1) return;
+    SCREENS.forEach(function (s) {
+      var node = document.getElementById("screen-" + s);
+      if (node) node.classList.toggle("is-active", s === name);
+    });
+    current = name;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- توست ومودال ---------- */
+  function toast(msg, ms) {
+    var t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, ms || 2600);
+  }
+  var modalCb = null;
+  function confirmBox(title, text, onYes) {
+    $("#modal-title").textContent = title;
+    $("#modal-text").textContent = text;
+    $("#modal").hidden = false;
+    modalCb = onYes;
+  }
+  $("#modal-no").addEventListener("click", function () { $("#modal").hidden = true; modalCb = null; });
+  $("#modal-yes").addEventListener("click", function () {
+    $("#modal").hidden = true;
+    var cb = modalCb; modalCb = null;
+    if (cb) cb();
+  });
+
+  /* ---------- الرئيسية ---------- */
+  function renderHome() {
+    var t = S.totals;
+    var box = $("#home-stats");
+    box.innerHTML = "";
+    var items = [
+      { v: num(Store.level()), l: "المستوى" },
+      { v: num(t.points), l: "نقطة" },
+      { v: num(Object.keys(S.progress.stars).length) + " / 50", l: "مراحل مكتملة" }
+    ];
+    items.forEach(function (it) {
+      var d = el("div", "home-stat", "<b>" + it.v + "</b><span>" + it.l + "</span>");
+      box.appendChild(d);
+    });
+  }
+
+  /* ---------- اختيار العمر ---------- */
+  function renderAges() {
+    var list = $("#age-list");
+    list.innerHTML = "";
+    AGES.forEach(function (a) {
+      var b = el("button", "pick" + (S.profile.age === a.id ? " is-on" : ""));
+      b.type = "button";
+      b.innerHTML =
+        '<span class="pick-check">✓</span>' +
+        '<div class="pick-top"><span class="pick-ico"><svg class="ico"><use href="#ic-iq"/></svg></span>' +
+        '<span class="pick-name">' + a.label + "</span></div>" +
+        '<span class="pick-desc">' + a.desc + "</span>";
+      b.addEventListener("click", function () {
+        S.profile.age = a.id;
+        Store.save();
+        sfx("tap");
+        renderAges();
+        setTimeout(function () { show("cats"); }, 180);
+      });
+      list.appendChild(b);
+    });
+  }
+
+  /* ---------- اختيار الأقسام ---------- */
+  function renderCats() {
+    var list = $("#cat-list");
+    list.innerHTML = "";
+    CATEGORIES.forEach(function (c) {
+      var on = S.profile.cats.indexOf(c.id) !== -1;
+      var b = el("button", "pick" + (on ? " is-on" : ""));
+      b.type = "button";
+      b.innerHTML =
+        '<span class="pick-check">✓</span>' +
+        '<div class="pick-top"><span class="pick-ico" style="color:' + c.color + ';background:' + hexA(c.color, .14) + '">' +
+        '<svg class="ico"><use href="#' + c.icon + '"/></svg></span>' +
+        '<span class="pick-name">' + c.name + "</span></div>" +
+        '<span class="pick-desc">' + c.desc + "</span>";
+      b.addEventListener("click", function () {
+        toggleCat(c.id);
+        sfx("tap");
+        renderCats();
+      });
+      list.appendChild(b);
+    });
+    updateCatsFooter();
+  }
+  function hexA(hex, a) {
+    var h = hex.replace("#", "");
+    var r = parseInt(h.substring(0, 2), 16), g = parseInt(h.substring(2, 4), 16), b = parseInt(h.substring(4, 6), 16);
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
+  function toggleCat(id) {
+    var cats = S.profile.cats;
+    if (id === "mixed") {
+      if (cats.length === CATEGORIES.length) { S.profile.cats = []; }
+      else { S.profile.cats = CATEGORIES.map(function (c) { return c.id; }); }
+    } else {
+      var i = cats.indexOf(id);
+      if (i === -1) cats.push(id); else cats.splice(i, 1);
+      var mi = cats.indexOf("mixed");
+      if (mi !== -1) cats.splice(mi, 1);
+      if (cats.length === REAL_CATS.length) cats.push("mixed");
+    }
+    Store.save();
+    updateCatsFooter();
+  }
+  function updateCatsFooter() {
+    var n = S.profile.cats.length;
+    var real = S.profile.cats.filter(function (c) { return c !== "mixed"; }).length;
+    $("#cats-count").textContent = n === 0 ? "لم تختر شيئًا" : "اخترت " + num(real) + " قسم";
+    $("#btn-cats-next").disabled = n === 0;
+  }
+
+  /* ---------- اختيار الوضع ---------- */
+  function renderMode() {
+    var real = S.profile.cats.filter(function (c) { return c !== "mixed"; });
+    var names = real.map(function (id) { return catById(id).name; }).join(" + ");
+    $("#mode-normal-desc").textContent = real.length ? names : "لم تختر أقسامًا";
+  }
+
+  /* ---------- المراحل ---------- */
+  function renderStages() {
+    var grid = $("#stages-grid");
+    grid.innerHTML = "";
+    var unlocked = S.progress.unlocked;
+    for (var i = 1; i <= STAGE_COUNT; i++) {
+      var isUnlocked = i <= unlocked;
+      var stars = S.progress.stars[i] || 0;
+      var b = el("button", "stage");
+      b.type = "button";
+      var cls = isUnlocked ? "stage--open" : "stage--locked";
+      if (stars > 0) cls += " stage--done";
+      if (i === unlocked && !stars) cls += " stage--current";
+      b.className = "stage " + cls;
+      var starHtml = "";
+      if (isUnlocked) {
+        starHtml = '<span class="stage-stars">';
+        for (var s = 0; s < 3; s++) starHtml += '<svg class="ico' + (s < stars ? " on" : "") + '"><use href="#ic-star"/></svg>';
+        starHtml += "</span>";
+      } else {
+        starHtml = '<svg class="ico"><use href="#ic-lock"/></svg>';
+      }
+      b.innerHTML = "<span>" + num(i) + "</span>" + starHtml;
+      b.disabled = !isUnlocked;
+      b.setAttribute("aria-label", "المرحلة " + i);
+      (function (stage) {
+        b.addEventListener("click", function () { startStage(stage); });
+      })(i);
+      grid.appendChild(b);
+    }
+    var head = $("#stages-head");
+    var age = ageById(S.profile.age);
+    var modeName = S.profile.mode === "mixed" ? "الوضع المتنوع" : "وضع عادي";
+    head.innerHTML =
+      '<span class="chip">' + age.label + "</span>" +
+      '<span class="chip">' + modeName + "</span>" +
+      '<span class="chip">المرحلة الحالية: ' + num(Math.min(unlocked, STAGE_COUNT)) + "</span>" +
+      '<span class="chip">النجوم: ' + num(Store.totalStars()) + "</span>";
+  }
+
+  /* ---------- اختيار الأسئلة ---------- */
+  function effectiveCats() {
+    if (S.profile.mode === "mixed") return REAL_CATS.slice();
+    var cats = S.profile.cats.filter(function (c) { return c !== "mixed"; });
+    if (!cats.length) return REAL_CATS.slice();
+    return cats;
+  }
+  function allowedDiffs() { return ageById(S.profile.age).diffs; }
+  function targetDiff(stage, diffs) {
+    var n = diffs.length;
+    var idx = Math.min(n - 1, Math.floor((stage - 1) * n / STAGE_COUNT));
+    return diffs[idx];
+  }
+  function poolFor(cats, diffs) {
+    var out = [];
+    cats.forEach(function (c) {
+      var bank = window.QBANK[c];
+      if (!bank) return;
+      diffs.forEach(function (d) {
+        var arr = bank[d];
+        if (!arr) return;
+        for (var i = 0; i < arr.length; i++) {
+          var q = arr[i];
+          if (!q || q.length < 7) continue;
+          out.push({
+            id: c + "-" + d + "-" + i,
+            cat: c, d: d, i: i,
+            q: q[0], o: [q[1], q[2], q[3], q[4]], a: q[5], e: q[6]
+          });
+        }
+      });
+    });
+    return out;
+  }
+  function pickQuestions(stage) {
+    var cats = effectiveCats();
+    var diffs = allowedDiffs();
+    var target = targetDiff(stage, diffs);
+    var pool = poolFor(cats, diffs);
+    var fresh = pool.filter(function (q) {
+      return Store.getUsed(q.cat, q.d).indexOf(q.id) === -1;
+    });
+    var reshuffled = false;
+    if (fresh.length < Q_PER_STAGE) {
+      // نفاد الأسئلة المتاحة في هذا النطاق → إعادة خلط البنك مع توضيح للمستخدم
+      cats.forEach(function (c) { diffs.forEach(function (d) { Store.clearUsed(c, d); }); });
+      fresh = pool.slice();
+      reshuffled = true;
+    }
+    fresh.forEach(function (q) {
+      q._score = Math.abs(q.d - target) * 1000 + Math.random() * 999;
+    });
+    fresh.sort(function (a, b) { return a._score - b._score; });
+    var chosen = fresh.slice(0, Q_PER_STAGE);
+    shuffle(chosen);
+    // استهلاك الأسئلة فورًا حتى لا تتكرر في إعادة المحاولة
+    chosen.forEach(function (q) { Store.markUsed(q.cat, q.d, [q.id]); });
+    return { list: chosen, target: target, reshuffled: reshuffled };
+  }
+
+  /* ---------- بدء مرحلة ---------- */
+  function startStage(stage) {
+    var pick = pickQuestions(stage);
+    if (!pick.list.length) {
+      toast("لا توجد أسئلة متاحة لهذه الفئة");
+      return;
+    }
+    game = {
+      stage: stage,
+      cats: effectiveCats(),
+      target: pick.target,
+      qs: pick.list,
+      idx: 0,
+      correct: 0,
+      wrong: 0,
+      skipped: 0,
+      lives: LIVES,
+      points: 0,
+      streak: 0,
+      bestStreak: 0,
+      helpers: { fifty: 2, hint: 2, skip: 1 },
+      answered: false,
+      perCat: {},
+      reshuffled: pick.reshuffled
+    };
+    show("play");
+    if (pick.reshuffled) toast("انتهت الأسئلة المتاحة في هذا النطاق، أُعيد خلط البنك بالكامل", 3600);
+    renderQuestion();
+  }
+
+  /* ---------- عرض السؤال ---------- */
+  function renderQuestion() {
+    var g = game;
+    var q = g.qs[g.idx];
+    g.answered = false;
+    $("#q-feedback").hidden = true;
+    $("#q-cat").textContent = catById(q.cat).name;
+    $("#q-diff").textContent = DIFF_NAMES[q.d] || "";
+    $("#q-text").textContent = num(q.q);
+    var box = $("#q-options");
+    box.innerHTML = "";
+    var letters = ["أ", "ب", "ج", "د"];
+    q.o.forEach(function (text, i) {
+      var b = el("button", "opt");
+      b.type = "button";
+      b.innerHTML = '<span class="opt-letter">' + letters[i] + "</span><span>" + escapeHtml(num(text)) + "</span>";
+      b.dataset.i = i;
+      b.addEventListener("click", function () { answer(i, b); });
+      box.appendChild(b);
+    });
+    updateHelpers();
+    updateHUD();
+    var card = $("#qcard");
+    card.style.animation = "none";
+    void card.offsetWidth;
+    card.style.animation = "fadeUp .28s ease both";
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function updateHUD() {
+    var g = game;
+    $("#hud-stage").textContent = "المرحلة " + num(g.stage) + " / 50";
+    $("#hud-q").textContent = "سؤال " + num(Math.min(g.idx + 1, Q_PER_STAGE)) + " / 15";
+    var livesBox = $("#hud-lives");
+    livesBox.innerHTML = "";
+    for (var i = 0; i < LIVES; i++) {
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "ico" + (i < g.lives ? "" : " lost"));
+      var use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", "#ic-heart");
+      svg.appendChild(use);
+      livesBox.appendChild(svg);
+    }
+    $("#hud-points").textContent = num(g.points);
+    $("#hud-bar").style.width = Math.round((g.idx / Q_PER_STAGE) * 100) + "%";
+  }
+  function updateHelpers() {
+    var g = game;
+    $("#h-fifty").textContent = num(g.helpers.fifty);
+    $("#h-hint").textContent = num(g.helpers.hint);
+    $("#h-skip").textContent = num(g.helpers.skip);
+    $$(".help-btn").forEach(function (b) {
+      var k = b.dataset.help;
+      b.disabled = g.helpers[k] <= 0 || g.answered;
+    });
+  }
+
+  /* ---------- الإجابة ---------- */
+  function answer(idx, btn) {
+    var g = game;
+    if (g.answered) return;
+    g.answered = true;
+    var q = g.qs[g.idx];
+    var right = idx === q.a;
+    var opts = $$("#q-options .opt");
+    opts.forEach(function (o) { o.disabled = true; });
+
+    var pc = g.perCat[q.cat] || { correct: 0, wrong: 0 };
+    if (right) {
+      btn.classList.add("is-right");
+      g.correct++;
+      g.streak++;
+      if (g.streak > g.bestStreak) g.bestStreak = g.streak;
+      var pts = 10 + (q.d - 1) * 5;
+      g.points += pts;
+      pc.correct++;
+      sfx("ok");
+    } else {
+      btn.classList.add("is-wrong");
+      if (opts[q.a]) opts[q.a].classList.add("is-right");
+      g.wrong++;
+      g.streak = 0;
+      g.lives = Math.max(0, g.lives - 1);
+      pc.wrong++;
+      sfx("bad");
+    }
+    g.perCat[q.cat] = pc;
+    updateHUD();
+    updateHelpers();
+    showFeedback(right, q);
+  }
+
+  function showFeedback(right, q) {
+    var g = game;
+    var fb = $("#q-feedback");
+    var title = $("#fb-title");
+    title.className = "fb-title " + (right ? "ok" : "bad");
+    title.textContent = right ? "إجابة صحيحة ✓" : "إجابة خاطئة ✕";
+    var exp = $("#fb-exp");
+    if (S.settings.exp && q.e) {
+      exp.hidden = false;
+      exp.textContent = (right ? "" : "الصحيحة: " + num(q.o[q.a]) + "، ") + num(q.e);
+    } else {
+      exp.hidden = true;
+      exp.textContent = "";
+    }
+    var btn = $("#btn-next");
+    if (g.lives <= 0) {
+      btn.textContent = "عرض النتيجة";
+      btn.dataset.mode = "end";
+    } else if (g.idx >= Q_PER_STAGE - 1) {
+      btn.textContent = "عرض نتيجة المرحلة";
+      btn.dataset.mode = "finish";
+    } else {
+      btn.textContent = "السؤال التالي";
+      btn.dataset.mode = "next";
+    }
+    fb.hidden = false;
+  }
+
+  $("#btn-next").addEventListener("click", function () {
+    var mode = this.dataset.mode;
+    if (mode === "end") { endRun(); return; }
+    if (mode === "finish") { finishStage(); return; }
+    game.idx++;
+    renderQuestion();
+  });
+
+  /* ---------- المساعدات ---------- */
+  $$(".help-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var g = game;
+      if (!g || g.answered) return;
+      var kind = b.dataset.help;
+      if (g.helpers[kind] <= 0) return;
+      var q = g.qs[g.idx];
+      var opts = $$("#q-options .opt");
+      if (kind === "fifty") {
+        var wrongIdx = [];
+        q.o.forEach(function (_, i) { if (i !== q.a) wrongIdx.push(i); });
+        shuffle(wrongIdx);
+        wrongIdx.slice(0, 2).forEach(function (i) { if (opts[i]) opts[i].classList.add("is-gone"); });
+        g.helpers.fifty--;
+        toast("حُذفت إجابتان خاطئتان");
+      } else if (kind === "hint") {
+        var wrong = [];
+        q.o.forEach(function (_, i) {
+          if (i !== q.a && !(opts[i] && opts[i].classList.contains("is-gone"))) wrong.push(i);
+        });
+        if (wrong.length) {
+          var pickOne = wrong[Math.floor(Math.random() * wrong.length)];
+          if (opts[pickOne]) opts[pickOne].classList.add("is-gone");
+        }
+        var first = q.o[q.a].trim().charAt(0);
+        g.helpers.hint--;
+        toast("تلميح: الإجابة الصحيحة تبدأ بحرف «" + first + "» وحُذف خيار خاطئ");
+      } else if (kind === "skip") {
+        g.helpers.skip--;
+        g.skipped++;
+        sfx("tap");
+        if (g.idx >= Q_PER_STAGE - 1) { finishStage(); }
+        else { g.idx++; renderQuestion(); }
+        return;
+      }
+      sfx("tap");
+      updateHelpers();
+    });
+  });
+
+  /* ---------- إنهاء المرحلة ---------- */
+  function finishStage() {
+    var g = game;
+    $("#q-feedback").hidden = true;
+    var passed = g.correct >= PASS_CORRECT && g.lives > 0;
+    var stars = 0;
+    if (passed) {
+      if (g.correct === Q_PER_STAGE) stars = 3;
+      else if (g.correct >= 13) stars = 2;
+      else stars = 1;
+    }
+    var bonus = 0;
+    if (passed && g.correct === Q_PER_STAGE) bonus += 50;
+    if (passed && g.stage >= 35) bonus += 30;
+    var totalPoints = g.points + bonus;
+
+    var perCat = Object.keys(g.perCat).map(function (c) {
+      return { cat: c, correct: g.perCat[c].correct, wrong: g.perCat[c].wrong };
+    });
+
+    Store.addResult({
+      stage: g.stage,
+      correct: g.correct,
+      wrong: g.wrong,
+      stars: stars,
+      passed: passed,
+      points: totalPoints,
+      perCat: perCat,
+      streak: g.bestStreak
+    });
+    var newOnes = checkAchievements();
+    renderHome();
+
+    if (passed && g.stage >= STAGE_COUNT) {
+      sfx("win");
+      $("#win-points").textContent = num(S.totals.points);
+      $("#win-stars").textContent = num(Store.totalStars());
+      $("#win-level").textContent = num(Store.level());
+      show("win");
+      if (newOnes.length) toast("إنجاز جديد: " + newOnes[0]);
+      return;
+    }
+
+    $("#res-title").textContent = passed ? "أحسنت! اجتزت المرحلة" : "لم تجتز المرحلة";
+    $("#res-sub").textContent = passed
+      ? "إجاباتك الصحيحة " + num(g.correct) + " من 15. تجاوزت حد النجاح (11)."
+      : "أجبت " + num(g.correct) + " إجابات صحيحة من 15. تحتاج 11 لتجاوز المرحلة، أعد المحاولة بأسئلة جديدة.";
+    var starsBox = $("#res-stars");
+    starsBox.innerHTML = "";
+    for (var i = 0; i < 3; i++) {
+      starsBox.innerHTML += '<svg class="ico' + (i < stars ? " on" : "") + '"><use href="#ic-star"/></svg>';
+    }
+    $("#res-correct").textContent = num(g.correct);
+    $("#res-wrong").textContent = num(g.wrong);
+    $("#res-points").textContent = num(totalPoints);
+    var badge = $("#res-badge");
+    badge.className = "result-badge" + (passed ? "" : " result-badge--bad");
+    badge.innerHTML = '<svg class="ico ico-xl"><use href="#' + (passed ? "ic-trophy" : "ic-close") + '"/></svg>';
+
+    var primary = $("#btn-res-primary");
+    if (passed) {
+      primary.textContent = "المرحلة التالية";
+      primary.dataset.action = "next";
+      primary.style.display = "";
+    } else {
+      primary.textContent = "إعادة المحاولة";
+      primary.dataset.action = "retry";
+      primary.style.display = "";
+    }
+    $("#btn-res-retry").style.display = passed ? "" : "none";
+    if (passed) sfx("win");
+    show("result");
+    if (newOnes.length) toast("إنجاز جديد: " + newOnes[0]);
+  }
+
+  $("#btn-res-primary").addEventListener("click", function () {
+    if (!game) return;
+    if (this.dataset.action === "next") startStage(Math.min(STAGE_COUNT, game.stage + 1));
+    else startStage(game.stage);
+  });
+  $("#btn-res-retry").addEventListener("click", function () {
+    if (game) startStage(game.stage);
+  });
+
+  /* ---------- انتهاء المحاولات ---------- */
+  function endRun() {
+    var g = game;
+    $("#q-feedback").hidden = true;
+    var perCat = Object.keys(g.perCat).map(function (c) {
+      return { cat: c, correct: g.perCat[c].correct, wrong: g.perCat[c].wrong };
+    });
+    Store.addResult({
+      stage: g.stage, correct: g.correct, wrong: g.wrong, stars: 0,
+      passed: false, points: g.points, perCat: perCat, streak: g.bestStreak
+    });
+    checkAchievements();
+    renderHome();
+    $("#lives-correct").textContent = num(g.correct);
+    $("#lives-wrong").textContent = num(g.wrong);
+    $("#lives-left").textContent = num(Math.max(0, Q_PER_STAGE - g.idx - 1));
+    $("#lives-sub").textContent = "خمس إجابات خاطئة أنهت هذه الجولة. أعد المحاولة وستحصل على أسئلة مختلفة.";
+    show("lives");
+  }
+  $("#btn-lives-retry").addEventListener("click", function () {
+    if (game) startStage(game.stage);
+  });
+  $("#btn-exit").addEventListener("click", function () {
+    confirmBox("إنهاء الجولة؟", "سيتم إنهاء الجولة الحالية وسيُحفظ ما أجبت عنه في إحصائياتك.", function () {
+      var g = game;
+      if (g && (g.correct + g.wrong) > 0) {
+        Store.addResult({
+          stage: g.stage, correct: g.correct, wrong: g.wrong, stars: 0, passed: false,
+          points: g.points,
+          perCat: Object.keys(g.perCat).map(function (c) { return { cat: c, correct: g.perCat[c].correct, wrong: g.perCat[c].wrong }; }),
+          streak: g.bestStreak
+        });
+        checkAchievements();
+      }
+      renderHome();
+      renderStages();
+      show("stages");
+    });
+  });
+
+  /* ---------- الإنجازات ---------- */
+  var ACHIEVEMENTS = [
+    { id: "first", name: "الخطوة الأولى", desc: "اجتزت أول مرحلة", icon: "ic-flame" },
+    { id: "s5", name: "خمس مراحل", desc: "أكملت 5 مراحل", icon: "ic-star" },
+    { id: "s10", name: "عشر مراحل", desc: "أكملت 10 مراحل", icon: "ic-star" },
+    { id: "s25", name: "نصف الطريق", desc: "أكملت 25 مرحلة", icon: "ic-trophy" },
+    { id: "s50", name: "قمة التحدي", desc: "أكملت الخمسين مرحلة", icon: "ic-trophy" },
+    { id: "perfect", name: "بلا خطأ", desc: "مرحلة كاملة 15/15", icon: "ic-check" },
+    { id: "c100", name: "مئة إجابة", desc: "100 إجابة صحيحة", icon: "ic-iq" },
+    { id: "c500", name: "خمس مئة", desc: "500 إجابة صحيحة", icon: "ic-iq" },
+    { id: "stars30", name: "جامع النجوم", desc: "30 نجمة", icon: "ic-star" },
+    { id: "allcats", name: "موسوعي", desc: "لعبت في كل الأقسام", icon: "ic-mixed" },
+    { id: "streak10", name: "سلسلة العشرة", desc: "10 إجابات صحيحة متتالية", icon: "ic-flame" },
+    { id: "level5", name: "مستوى 5", desc: "وصلت للمستوى الخامس", icon: "ic-chart" }
+  ];
+  function checkAchievements() {
+    var t = S.totals, out = [];
+    function tryU(id, cond) { if (cond && Store.unlockAchievement(id)) out.push(nameOf(id)); }
+    function nameOf(id) {
+      for (var i = 0; i < ACHIEVEMENTS.length; i++) if (ACHIEVEMENTS[i].id === id) return ACHIEVEMENTS[i].name;
+      return id;
+    }
+    tryU("first", t.stagesDone >= 1);
+    tryU("s5", t.stagesDone >= 5);
+    tryU("s10", t.stagesDone >= 10);
+    tryU("s25", t.stagesDone >= 25);
+    tryU("s50", t.stagesDone >= 50);
+    tryU("perfect", t.perfect >= 1);
+    tryU("c100", t.correct >= 100);
+    tryU("c500", t.correct >= 500);
+    tryU("stars30", Store.totalStars() >= 30);
+    tryU("allcats", Object.keys(S.byCat).length >= REAL_CATS.length);
+    tryU("streak10", t.bestStreak >= 10);
+    tryU("level5", Store.level() >= 5);
+    return out;
+  }
+
+  /* ---------- الإحصائيات ---------- */
+  function renderStats() {
+    var t = S.totals;
+    var answered = t.answered;
+    var rate = answered ? Math.round((t.correct / answered) * 100) : 0;
+    var grid = $("#stats-grid");
+    grid.innerHTML = "";
+    var cards = [
+      { v: num(answered), l: "إجمالي الأسئلة المجابة" },
+      { v: num(t.correct), l: "إجابات صحيحة" },
+      { v: num(t.wrong), l: "إجابات خاطئة" },
+      { v: num(rate) + "٪", l: "نسبة النجاح" },
+      { v: num(t.bestRun) + " / 15", l: "أفضل نتيجة في مرحلة" },
+      { v: num(t.stagesDone) + " / 50", l: "مراحل مكتملة" },
+      { v: num(Store.totalStars()), l: "مجموع النجوم" },
+      { v: num(Store.level()), l: "المستوى الحالي" }
+    ];
+    cards.forEach(function (c) {
+      grid.appendChild(el("div", "stat-card", "<b>" + c.v + "</b><span>" + c.l + "</span>"));
+    });
+
+    var catBox = $("#cat-stats");
+    catBox.innerHTML = "";
+    var bestCat = null, bestRate = -1;
+    REAL_CATS.forEach(function (id) {
+      var row = S.byCat[id] || { a: 0, c: 0 };
+      var pct = row.a ? Math.round((row.c / row.a) * 100) : 0;
+      if (row.a >= 5 && pct > bestRate) { bestRate = pct; bestCat = id; }
+      var node = el("div", "cat-row");
+      node.innerHTML =
+        '<div class="cat-row-top"><strong>' + catById(id).name + "</strong>" +
+        "<span>" + num(row.c) + " / " + num(row.a) + " — " + num(pct) + "٪</span></div>" +
+        '<div class="mini-bar"><i style="width:' + pct + '%"></i></div>';
+      catBox.appendChild(node);
+    });
+    if (bestCat) {
+      var best = el("div", "cat-row");
+      best.innerHTML = '<div class="cat-row-top"><strong>أفضل قسم لديك</strong><span>' +
+        catById(bestCat).name + " — " + num(bestRate) + "٪</span></div>";
+      catBox.insertBefore(best, catBox.firstChild);
+    }
+
+    var badges = $("#badges");
+    badges.innerHTML = "";
+    ACHIEVEMENTS.forEach(function (a) {
+      var on = S.achievements.indexOf(a.id) !== -1;
+      var b = el("div", "badge" + (on ? " on" : ""));
+      b.innerHTML = '<svg class="ico"><use href="#' + a.icon + '"/></svg>' +
+        '<div class="badge-txt"><b>' + a.name + "</b><span>" + a.desc + "</span></div>";
+      badges.appendChild(b);
+    });
+  }
+
+  /* ---------- الإعدادات ---------- */
+  function renderSettings() {
+    $("#set-sound").checked = !!S.settings.sound;
+    $("#set-anim").checked = !!S.settings.anim;
+    $("#set-exp").checked = !!S.settings.exp;
+    document.body.classList.toggle("no-anim", !S.settings.anim);
+  }
+
+  /* ---------- ربط الأحداث العامة ---------- */
+  function bind() {
+    $("#btn-start").addEventListener("click", function () {
+      sfx("tap");
+      if (!S.profile.age) { show("age"); return; }
+      if (!S.profile.cats.length) { show("cats"); return; }
+      renderStages();
+      show("stages");
+    });
+    $$("[data-go]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = b.dataset.go;
+        sfx("tap");
+        if (target === "stages") renderStages();
+        if (target === "stats") renderStats();
+        if (target === "settings") renderSettings();
+        show(target);
+      });
+    });
+    $$("[data-back]").forEach(function (b) {
+      b.addEventListener("click", function () { sfx("tap"); show(b.dataset.back); });
+    });
+    $("#btn-all-cats").addEventListener("click", function () {
+      S.profile.cats = S.profile.cats.length === CATEGORIES.length ? [] : CATEGORIES.map(function (c) { return c.id; });
+      Store.save();
+      renderCats();
+    });
+    $("#btn-cats-next").addEventListener("click", function () {
+      if (!S.profile.cats.length) return;
+      sfx("tap");
+      renderMode();
+      show("mode");
+    });
+    $$(".mode-card").forEach(function (b) {
+      b.addEventListener("click", function () {
+        S.profile.mode = b.dataset.mode;
+        Store.save();
+        sfx("tap");
+        renderStages();
+        show("stages");
+      });
+    });
+    $("#set-sound").addEventListener("change", function () {
+      S.settings.sound = this.checked; Store.save(); sfx("tap");
+    });
+    $("#set-anim").addEventListener("change", function () {
+      S.settings.anim = this.checked; Store.save();
+      document.body.classList.toggle("no-anim", !S.settings.anim);
+    });
+    $("#set-exp").addEventListener("change", function () {
+      S.settings.exp = this.checked; Store.save();
+    });
+    $("#btn-reset-progress").addEventListener("click", function () {
+      confirmBox("تصفير التقدم؟", "سيتم حذف النقاط والنجوم والإحصائيات والإنجازات. لا يمكن التراجع.", function () {
+        Store.resetProgress();
+        renderHome();
+        toast("تم تصفير التقدم");
+      });
+    });
+    $("#btn-reset-used").addEventListener("click", function () {
+      confirmBox("مسح سجل الأسئلة؟", "سيمكن للعبة أن تعيد استخدام كل الأسئلة من جديد.", function () {
+        Store.resetUsed();
+        toast("تم مسح سجل الأسئلة المستخدمة");
+      });
+    });
+  }
+
+  /* ---------- التشغيل ---------- */
+  function init() {
+    S = Store.load();
+    bind();
+    renderHome();
+    renderAges();
+    renderCats();
+    renderSettings();
+    show("home");
+    if (!Store.storageAvailable()) {
+      setTimeout(function () {
+        toast("المتصفح يمنع الحفظ في وضع فتح الملف مباشرة، فالتقدم محفوظ لهذه الجلسة فقط.", 6000);
+      }, 1200);
+    }
+    // تسجيل Service Worker عند التشغيل عبر خادم/PWA فقط
+    if (false) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("service-worker.js").catch(function () { /* تجاهل */ });
+      });
+    }
+  }
+
+  var started = false;
+  function boot() { if (started) return; started = true; init(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>
